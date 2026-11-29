@@ -3,34 +3,19 @@
 import { Product } from "@/schemas/product.schema"
 import { Button } from "../ui/button"
 import Image from "next/image"
-import {
-    IconCheck,
-    IconCopy,
-    IconDots,
-    IconDotsVertical,
-    IconEdit,
-    IconShare,
-    IconTrash,
-} from "@tabler/icons-react"
+import { IconEdit, IconShare, IconTrash } from "@tabler/icons-react"
 import {
     Item,
     ItemActions,
     ItemContent,
     ItemDescription,
-    ItemHeader,
     ItemTitle,
 } from "../ui/item"
-import { cn, devError, formatNumber } from "@/lib/utils"
-import React, { ReactNode, useEffect, useRef, useState } from "react"
-import { useMessage } from "@/contexts/message-context"
+import { formatNumber } from "@/lib/utils"
+import React from "react"
 import AppHeader, { AppHeaderAction } from "../ui/app-header"
-import {
-    Card,
-    CardContent,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from "../ui/card"
+import { Card, CardContent, CardFooter } from "../ui/card"
+import { useCopy } from "@/hooks/use-copy"
 
 interface DetailProductProps {
     product: Product
@@ -67,11 +52,9 @@ export default function ProductDetailContent({ product }: DetailProductProps) {
 
 interface ProductInformationProps extends React.ComponentProps<"div"> {
     product: Product
-    children?: ReactNode
 }
 export function ProductInformation({
     product,
-    children,
     ...props
 }: ProductInformationProps) {
     const productDesc = [
@@ -83,59 +66,13 @@ export function ProductInformation({
         .filter(Boolean)
         .join(" ")
 
-    const [copied, setCopied] = useState(false)
-
-    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-    useEffect(() => {
-        return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current)
-            }
-        }
-    }, [])
-    const { showMessage } = useMessage()
-
-    const handleCopy = async () => {
-        try {
-            if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(product.sku)
-            } else {
-                const textarea = document.createElement("textarea")
-
-                textarea.value = product.sku
-                textarea.style.position = "fixed"
-                textarea.style.opacity = "0"
-
-                document.body.appendChild(textarea)
-                textarea.select()
-
-                const success = document.execCommand("copy")
-                document.body.removeChild(textarea)
-
-                if (!success) throw new Error("Copy failed")
-            }
-
-            setCopied(true)
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current)
-            }
-
-            timeoutRef.current = setTimeout(() => {
-                setCopied(false)
-            }, 2000)
-
-            showMessage("SKU berhasil di salin")
-        } catch (error) {
-            devError("Gagal menyalin:", error)
-        }
-    }
+    const { copyText } = useCopy()
 
     return (
         <Card {...props}>
             <CardContent className="md:grid md:grid-cols-2 gap-2 flex-1 max-w-200 mx-auto">
                 {/* Image */}
-                <div className="relative">
+                <div className="relative mb-4">
                     <Image
                         src="https://s1.lojelcdn.com/wp-content/uploads/2017/11/Lojel-Voja-WarmGray-Front-Small.jpg"
                         alt="dummy Image"
@@ -183,7 +120,11 @@ export function ProductInformation({
                         <Item className="p-0">
                             <ItemContent>
                                 <ItemDescription>SKU</ItemDescription>
-                                <ItemTitle>{product.sku}</ItemTitle>
+                                <ItemTitle
+                                    onClick={() => copyText(product.sku)}
+                                >
+                                    {product.sku}
+                                </ItemTitle>
                             </ItemContent>
                         </Item>
 

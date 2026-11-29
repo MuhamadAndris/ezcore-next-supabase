@@ -8,38 +8,100 @@ import {
     ItemDescription,
     ItemActions,
 } from "../../ui/item"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { createClient } from "@/lib/client"
+import { cn, devError, formatDate, formatNumber } from "@/lib/utils"
+import { Order, OrderItem, orderSchema } from "@/schemas/order.schema"
 
 export default function OrderHistory() {
+    const [orders, setOrders] = useState<Record<string, Order[]>>({})
+
+    useEffect(() => {
+        const fetchOrder = async () => {
+            const supabase = createClient()
+
+            try {
+                const { data, error } = await supabase
+                    .from("orders")
+                    .select(
+                        `
+                        id, paymentProof, totalQty, subTotal, createdAt, purchasedAt,
+                        users (id, name),
+                        orderItems(
+                            productId, name, color, size, normalPrice, qty
+                        )
+                    `
+                    )
+                    .order("createdAt", { ascending: false })
+
+                if (error) throw error
+
+                const parsed = orderSchema.array().parse(data)
+
+                const groupedOrders = parsed.reduce<Record<string, Order[]>>(
+                    (acc, order) => {
+                        const date = formatDate(order.purchasedAt)
+
+                        if (!acc[date]) {
+                            acc[date] = []
+                        }
+
+                        acc[date].push(order)
+
+                        return acc
+                    },
+                    {}
+                )
+
+                setOrders(groupedOrders)
+            } catch (err) {
+                devError(err)
+            }
+        }
+        fetchOrder()
+    }, [])
     return (
         <div className="space-y-5">
-            <OrderDateGroup />
-            <OrderDateGroup />
-            <OrderDateGroup />
+            {Object.entries(orders).map(([date, items]) => (
+                <OrderDateGroup key={date} date={date} items={items} />
+            ))}
         </div>
     )
 }
-export function OrderDateGroup() {
+
+interface OrderDateGroupProps {
+    date: string
+    items: Order[]
+}
+export function OrderDateGroup({ date, items }: OrderDateGroupProps) {
+    const total = items.reduce((acc, current) => {
+        return acc + current.subTotal
+    }, 0)
+    const totalBon = items.length
+    const totalItem = items.reduce((acc, item) => {
+        return acc + item.totalQty
+    }, 0)
+
     return (
         <div>
             <p className="flex justify-between mb-2">
-                <span className="font-medium">Sabtu, 24 Oktober 2026</span>
+                <span className="font-medium">{date}</span>
                 <span className="text-muted-foreground text-sm">
-                    3 bon · Rp 15.790.800
+                    {totalBon} bon · {totalItem} item · Rp {formatNumber(total)}
                 </span>
             </p>
 
             {/* Item */}
-            <div className="space-y-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                    <OrderCard key={i} />
+            <div className="space-y-2">
+                {items.map((i) => (
+                    <OrderCard order={i} key={i.id} />
                 ))}
             </div>
         </div>
     )
 }
 
-export function OrderCard() {
+export function OrderCard({ order }: { order: Order }) {
     const [showItem, setShowItem] = useState(false)
     return (
         <div className="space-y-2">
@@ -48,50 +110,72 @@ export function OrderCard() {
                     className="p-0 cursor-pointer"
                     onClick={() => setShowItem((prev) => !prev)}
                 >
-                    <OrderCardHeader />
+                    <OrderCardHeader isOpen={showItem} order={order} />
                 </CardHeader>
-                {showItem && <OrderProductList />}
+                {showItem && <OrderProductList items={order.orderItems} />}
             </Card>
         </div>
     )
 }
 
-export function OrderCardHeader({ ...props }: React.ComponentProps<"div">) {
+interface OrderCardHeaderProps extends React.ComponentProps<"div"> {
+    order: Order
+    isOpen: boolean
+}
+export function OrderCardHeader({
+    isOpen,
+    order,
+    ...props
+}: OrderCardHeaderProps) {
     return (
         <Item {...props}>
             <ItemMedia variant="icon">
-                <IconChevronDown className="text-muted-foreground" />
+                <IconChevronDown
+                    className={cn(
+                        "text-muted-foreground transition-all",
+                        isOpen && "rotate-180"
+                    )}
+                />
             </ItemMedia>
             <ItemContent className="gap-0">
-                <ItemTitle>INV-2601-001</ItemTitle>
-                <ItemDescription>09:05 · Andris · 2 Item</ItemDescription>
+                <ItemTitle>BON: {order.id}</ItemTitle>
+                <ItemDescription>{order.users.name}</ItemDescription>
             </ItemContent>
             <ItemActions className="gap-1">
                 <span className="text-muted-foreground text-xs">Rp</span>
-                <span className="font-semibold">500.000</span>
+                <span className="font-semibold">
+                    {formatNumber(order.subTotal)}
+                </span>
+                <span className="text-muted-foreground text-xs">
+                    /{order.totalQty}
+                </span>
             </ItemActions>
         </Item>
     )
 }
 
-export function OrderProductList() {
+export function OrderProductList({ items }: { items: OrderItem[] }) {
     return (
         <CardContent className="p-0">
-            <OrderProductItem />
+            {items.map((i) => (
+                <OrderProductItem key={i.productId} item={i} />
+            ))}
         </CardContent>
     )
 }
 
-export function OrderProductItem() {
+export function OrderProductItem({ item }: { item: OrderItem }) {
+    const desc = [item.name, item.color, item.size].filter(Boolean).join(" ")
+
     return (
         <Item className="gap-0 hover:bg-accent/60 rounded-none border-t-accent pl-7">
             <ItemMedia variant="image">
                 <IconLuggage />
             </ItemMedia>
             <ItemContent className="gap-0">
-                <ItemTitle className="text-xs">LOJEL VOJA BLUE S</ItemTitle>
+                <ItemTitle className="text-xs">{desc}</ItemTitle>
                 <ItemDescription className="text-xs">
-                    Rp. 125.000 /pcs
+                    Rp. {formatNumber(item.normalPrice)} / {item.qty} item
                 </ItemDescription>
             </ItemContent>
         </Item>

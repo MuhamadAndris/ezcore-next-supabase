@@ -13,8 +13,11 @@ export function formatNumber(value: number): string {
     return value.toLocaleString("id-ID")
 }
 
-export function formatDate(date: Date, newFormat: string = "PPP"): string {
-    return format(date, newFormat, {
+export function formatDate(
+    date: Date | string,
+    newFormat: string = "PPP"
+): string {
+    return format(new Date(date), newFormat, {
         locale: id,
     })
 }

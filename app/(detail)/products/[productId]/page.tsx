@@ -2,7 +2,7 @@ import ProductNotFound from "@/app/(main)/products/product-not-found"
 import ProductDetailContent from "@/components/products/product-detail-content"
 import { createClient } from "@/lib/server"
 import { devError } from "@/lib/utils"
-import { Product, productSchema } from "@/schemas/product.schema"
+import { productSchema } from "@/schemas/product.schema"
 
 interface Props {
     params: Promise<{

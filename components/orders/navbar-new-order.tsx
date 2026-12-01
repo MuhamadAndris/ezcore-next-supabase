@@ -37,6 +37,7 @@ const NavbarNewOrder = memo(
             bg-popover py-2 pr-2
             flex flex-col gap-2
             sticky top-0 z-10
+            border-b
         "
             >
                 <div className="flex items-center justify-between gap-3">

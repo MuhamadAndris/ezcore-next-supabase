@@ -62,7 +62,7 @@ const CartContent = memo(({ closeCart, cart }: CartProps) => {
     return (
         <Card
             className={cn(
-                "flex h-full min-h-0 flex-col",
+                "flex h-full min-h-0 flex-col bg-background",
                 "lg:relative",
                 "lg:w-full lg:h-full",
                 "lg:grid lg:grid-rows-[1fr_auto]",

@@ -11,6 +11,7 @@ import Image from "next/image"
 import { formatNumber } from "@/lib/utils"
 import { memo } from "react"
 import {
+    IconPhotoOff,
     IconShoppingCartCheck,
     IconShoppingCartPlus,
 } from "@tabler/icons-react"
@@ -29,14 +30,15 @@ const ProductCard = memo(({ product, onAddToCart }: ProductCardProps) => {
     }
     return (
         <Card className="pt-0">
-            <div className="relative w-full">
-                <Image
+            <div className="relative w-full min-w-37.5 aspect-square flex justify-center items-center">
+                {/* <Image
                     src="https://s1.lojelcdn.com/wp-content/uploads/2017/11/Lojel-Voja-WarmGray-Front-Small.jpg"
                     alt="dummy Image"
                     className="object-contain mx-auto"
-                    height={500}
-                    width={500}
-                />
+                    sizes="285px"
+                    fill
+                /> */}
+                <IconPhotoOff className="text-muted-foreground/45" size={50} />
             </div>
             <CardHeader>
                 <CardTitle className="truncate">{product.name}</CardTitle>

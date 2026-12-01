@@ -48,7 +48,7 @@ export default function NewOrderPage() {
                     />
 
                     {/* Porodct */}
-                    <div className="min-h-0 flex-1 overflow-auto pt-3">
+                    <div className="min-h-0 flex-1 overflow-auto bg-background">
                         {showSkeleton ? (
                             <SkeletonProductGrid />
                         ) : (

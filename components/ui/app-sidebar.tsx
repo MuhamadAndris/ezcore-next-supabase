@@ -30,7 +30,7 @@ export const items = [
     },
     {
         title: "Orders",
-        url: "/orders/dashboard",
+        url: "/orders",
         icon: IconShoppingCart,
         iconFilled: IconShoppingCartFilled,
     },

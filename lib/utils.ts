@@ -60,3 +60,8 @@ export async function compressImage(file: File) {
 
     return compressedFile
 }
+
+export function generateFileName(file: File): string {
+    const fileExt = file.name.split(".").pop()
+    return `${crypto.randomUUID()}.${fileExt}`
+}

@@ -24,6 +24,7 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import {
+    IconPlus,
     IconTrendingUp,
     IconUserSquareRounded,
     IconWallet,
@@ -53,7 +54,7 @@ import {
     ItemMedia,
     ItemTitle,
 } from "@/components/ui/item"
-import OrderLists from "@/components/orders/list-order/order-list"
+import OrderHistory from "@/components/orders/order-history/order-history"
 
 const items = [
     {
@@ -105,25 +106,22 @@ const salesLastYearConfig = {
 export default function OrderDashbordPage() {
     return (
         <div className="w-full lg:container mx-auto p-2 md:p-4 space-y-4 overflow-auto">
-            <div className="flex gap-6 justify-between items-center p-2 ">
-                <div>
-                    <h1
-                        className="
-                        font-semibold
-                        text-2xl
-                        md:text-[32px]
-                    "
-                    >
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-semibold text-2xl md:text-3xl">
+                        {" "}
                         Sales Overview
-                    </h1>
-                    <p className="text-muted-foreground text-sm md:text-md">
+                    </CardTitle>
+                    <CardDescription>
                         Lacak performa toko dan kesehatan inventaris Anda
-                    </p>
-                </div>
-                <Button>
-                    <Link href="/orders/new">Order Baru</Link>
-                </Button>
-            </div>
+                    </CardDescription>
+                    <CardAction>
+                        <Button>
+                            <Link href="/orders/new">Order Baru</Link>
+                        </Button>
+                    </CardAction>
+                </CardHeader>
+            </Card>
 
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(400px,1fr)_1fr] gap-4">
                 {/* MTD */}
@@ -409,7 +407,28 @@ export default function OrderDashbordPage() {
                 </div>
             </div>
 
-            <OrderLists />
+            <Card className="gap-0">
+                <CardHeader className="border-b">
+                    <CardTitle>Riwayat Transaksi</CardTitle>
+                    <CardAction>
+                        <Link href="/orders/new">
+                            <Button>
+                                <IconPlus />
+                            </Button>
+                        </Link>
+                    </CardAction>
+                </CardHeader>
+                <CardContent className="bg-background p-0">
+                    <OrderHistory />
+                </CardContent>
+                <CardFooter>
+                    <Link href="/orders" className="ml-auto">
+                        <Button variant="outline">
+                            Tampilkan lebih banyak
+                        </Button>
+                    </Link>
+                </CardFooter>
+            </Card>
         </div>
     )
 }

@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/toast"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { MessageProvider } from "@/contexts/message-context"
+import { ModalProvider } from "@/contexts/modal-context"
 
 const hankenGrotesk = Hanken_Grotesk({
     subsets: ["latin"],
@@ -44,11 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     disableTransitionOnChange
                 >
                     <SidebarProvider defaultOpen={false}>
-                        <TooltipProvider>
-                            <MessageProvider>{children}</MessageProvider>
-                        </TooltipProvider>
+                        <ModalProvider>
+                            <TooltipProvider>
+                                <MessageProvider>{children}</MessageProvider>
+                            </TooltipProvider>
 
-                        <Toaster />
+                            <Toaster />
+                        </ModalProvider>
                     </SidebarProvider>
                 </ThemeProvider>
             </body>

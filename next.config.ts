@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: "https",
+                hostname: "sjglaaiwrbfcjivwufes.supabase.co",
+                pathname: "/storage/v1/object/sign/paymentProofs/**",
+            },
+            {
+                protocol: "https",
                 hostname: "dynamic.zacdn.com",
             },
             {

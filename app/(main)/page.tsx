@@ -418,9 +418,7 @@ export default function OrderDashbordPage() {
                         </Link>
                     </CardAction>
                 </CardHeader>
-                <CardContent className="bg-background p-0">
-                    <OrderHistory />
-                </CardContent>
+
                 <CardFooter>
                     <Link href="/orders" className="ml-auto">
                         <Button variant="outline">

@@ -54,7 +54,6 @@ import {
     ItemMedia,
     ItemTitle,
 } from "@/components/ui/item"
-import OrderHistory from "@/components/orders/order-history/order-history"
 
 const items = [
     {

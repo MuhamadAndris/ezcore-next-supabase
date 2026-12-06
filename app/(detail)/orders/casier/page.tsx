@@ -1,10 +1,12 @@
 "use client"
 
-import BackButton from "@/components/ui/back-button"
+import CartItem from "@/components/orders/casier/casier-cart"
+import Keyboard from "@/components/orders/casier/casier-keyboard"
+import ProductItem from "@/components/orders/casier/product-item"
+import AppHeader, { AppHeaderAction } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"
 import {
     Command,
-    CommandDialog,
     CommandEmpty,
     CommandGroup,
     CommandInput,
@@ -16,85 +18,170 @@ import {
     ItemActions,
     ItemContent,
     ItemDescription,
-    ItemMedia,
     ItemTitle,
 } from "@/components/ui/item"
+import { useMessage } from "@/contexts/message-context"
+import useProducts from "@/hooks/product/use-products"
 
-import { SearchButton } from "@/components/ui/search"
-import { cn } from "@/lib/utils"
-import {
-    IconBackspace,
-    IconDeviceFloppy,
-    IconLetterC,
-    IconMinus,
-    IconPhotoOff,
-    IconPlus,
-} from "@tabler/icons-react"
-import { Dispatch, ReactNode, SetStateAction, useState } from "react"
+import { cn, devLog } from "@/lib/utils"
+import { Product } from "@/schemas/product.schema"
+import { IconDeviceFloppy, IconSearch } from "@tabler/icons-react"
+import React, { useEffect, useRef, useState } from "react"
 
 export default function CasierPage() {
+    devLog("r casier page")
+    const { products, onSearch } = useProducts()
+    const { showMessage } = useMessage()
     const [searchDialog, setSearchDialog] = useState(false)
     const [keyword, setKeyword] = useState("")
-    const [showKeyboard, setShowKeyboard] = useState(true)
+    const [readonly, setReadonly] = useState(true)
+    const searchRef = useRef<HTMLInputElement>(null)
+    const [activeKey, setActiveKey] = useState("")
+    const [selected, setSelected] = useState<string | undefined>()
+    const [cart, setCart] = useState<Product[]>([])
+
+    const handleSelect = (id: string) => {
+        const product = products.find((p) => p.id === Number(id))
+        if (!product) return
+
+        setCart((prev) => {
+            const exists = prev.some((p) => p.id === product.id)
+
+            if (exists) return prev
+
+            return [product, ...prev]
+        })
+
+        setSearchDialog(false)
+        setKeyword("")
+        showMessage("Ditambahkan")
+    }
+
+    const handlePhysicalKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        const key = e.key
+
+        if (/^[a-zA-Z0-9]$/.test(key)) {
+            setReadonly(false)
+            setActiveKey(key)
+        }
+    }
+
+    const handleOnclose = () => {
+        setSearchDialog(true)
+        setReadonly(false)
+        searchRef.current?.focus()
+    }
+
+    const handleOnAdd = () => {
+        setReadonly(true)
+
+        if (!searchDialog) {
+            setSearchDialog(true)
+            return
+        }
+        // NOTE, NANTI TINGGAL TAMABIN QTYNYA
+        // produk tidak ditemukan: hapus keyword
+        if (products.length === 0) {
+            setKeyword("")
+            searchRef.current?.focus()
+            return
+        }
+
+        // sama seperti menekan Enter
+        searchRef.current?.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Enter", bubbles: true })
+        )
+    }
+
+    useEffect(() => {
+        onSearch(keyword)
+    }, [keyword, onSearch])
 
     return (
-        <div className="w-full">
-            <div className="w-full space-y-3 h-full flex flex-col md:flex-row">
-                <div className="space-y-2 flex-1 overflow-y-auto">
-                    {/* Header */}
-                    <div className="sticky top-0 z-10 w-full bg-popover px-5 py-2.5 border-b border-b-border mb-0 flex justify-between gap-3">
-                        <div className="flex items-center gap-2 flex-1">
-                            <BackButton />
+        <div className="w-full grid grid-rows-[1fr_auto] md:grid-cols-[1fr_auto]">
+            {/* Cart */}
+            <div className="overflow-y-auto relative">
+                {/* Header */}
+                <AppHeader title="Order Page">
+                    <AppHeaderAction>
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setSearchDialog(true)}
+                        >
+                            <IconSearch />
+                        </Button>
+                    </AppHeaderAction>
+                </AppHeader>
 
-                            <h1 className="font-semibold text-xl">
-                                Order Page
-                            </h1>
-                        </div>
-                        <div>
-                            <SearchButton
-                                isSearchOpen={searchDialog}
-                                onClick={() => {
-                                    setShowKeyboard(true)
-                                    setSearchDialog((prev) => !prev)
-                                }}
-                            />
-                        </div>
-                    </div>
-
-                    <CommandDialog
-                        open={searchDialog}
-                        onOpenChange={setSearchDialog}
-                        className="top-4 md:translate-x-0 md:left-4"
-                    >
-                        <Command shouldFilter={false} className="">
-                            <CommandInput
-                                value={keyword}
-                                readOnly={showKeyboard}
-                                placeholder="Cari Produk..."
-                                onValueChange={setKeyword}
-                            />
-                            <CommandList>
-                                <CommandEmpty>
-                                    Produk tidak ditemukan!
-                                </CommandEmpty>
-                                <CommandGroup>
-                                    <CommandItem>
-                                        <ProductItem />
-                                    </CommandItem>
-                                </CommandGroup>
-                            </CommandList>
-                        </Command>
-                    </CommandDialog>
-
+                {/* item */}
+                <div>
                     <div className="px-5 py-3">
                         <p className="text-muted-foreground">Daftar Item</p>
                         <div className="space-y-2">
-                            <CartItem />
+                            {cart.map((item) => (
+                                <CartItem
+                                    key={item.id}
+                                    product={item}
+                                    className="bg-popover border-border"
+                                />
+                            ))}
                         </div>
                     </div>
                 </div>
 
-                <div className="z-60 grid grid-rows-[auto_1fr] bg-popover border-border border-l">
+                {/* Search dialog */}
+                {searchDialog && (
+                    <div
+                        className={cn(
+                            "z-40 fixed md:absolute top-0 right-0 h-dvh p-10 w-full bg-black/10 backdrop-blur-sm flex justify-center items-start"
+                        )}
+                        onClick={() => setSearchDialog(false)}
+                    >
+                        <Command
+                            shouldFilter={false}
+                            value={selected}
+                            onValueChange={setSelected}
+                            className="w-full h-auto max-h-110 md:max-h-full"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <CommandInput
+                                ref={searchRef}
+                                autoFocus
+                                value={keyword}
+                                readOnly={readonly}
+                                onKeyDown={handlePhysicalKey}
+                                onKeyUp={() => setActiveKey("")}
+                                placeholder="Cari Produk..."
+                                onValueChange={setKeyword}
+                            />
+                            <CommandList className="max-h-max">
+                                <CommandEmpty>
+                                    Produk tidak ditemukan!
+                                </CommandEmpty>
+                                <CommandGroup
+                                    className="h-full"
+                                    heading="Ketuk produk untuk menambahkan"
+                                >
+                                    {products.map((p) => (
+                                        <CommandItem
+                                            key={p.id}
+                                            value={String(p.id)}
+                                            onSelect={handleSelect}
+                                        >
+                                            <ProductItem product={p} />
+                                        </CommandItem>
+                                    ))}
+                                </CommandGroup>
+                            </CommandList>
+                        </Command>
+                    </div>
+                )}
+            </div>
+
+            {/* keyboard panel */}
+            <div className="w-full min-w-100 z-50">
+                <div className="h-full grid grid-rows-[auto_1fr] bg-popover border-border border-l">
                     <Item className="rounded-none border-y-border">
                         <ItemContent className="gap-0">
                             <ItemDescription>2 barang</ItemDescription>
@@ -113,138 +200,18 @@ export default function CasierPage() {
                         </ItemActions>
                     </Item>
                     {/* Keyboard */}
-                    {showKeyboard && (
-                        <Keyboard
-                            onClose={() => setShowKeyboard(false)}
-                            onAdd={() => setSearchDialog(true)}
-                            onValueChange={setKeyword}
-                        />
-                    )}
+                    <Keyboard
+                        activeKey={activeKey}
+                        onClose={handleOnclose}
+                        onAdd={handleOnAdd}
+                        onValueChange={(key) => {
+                            setReadonly(true)
+                            setSearchDialog(true)
+                            setKeyword(key)
+                            if (searchDialog) searchRef.current?.focus()
+                        }}
+                    />
                 </div>
-            </div>
-        </div>
-    )
-}
-
-export function CartItem() {
-    return (
-        <ProductItem>
-            <ItemActions className="gap-3">
-                <Button variant="outline" size="icon">
-                    <IconMinus />
-                </Button>
-                <span className="font-bold">10</span>
-                <Button variant="outline" size="icon">
-                    <IconPlus />
-                </Button>
-            </ItemActions>
-        </ProductItem>
-    )
-}
-
-export function ProductItem({ children }: { children?: ReactNode }) {
-    return (
-        <Item className="bg-popover border-border">
-            <ItemMedia variant="image">
-                <IconPhotoOff className="text-muted" />
-            </ItemMedia>
-            <ItemContent>
-                <ItemTitle>VOJA BLUE S</ItemTitle>
-                <ItemDescription>Rp156.000</ItemDescription>
-            </ItemContent>
-            {children}
-        </Item>
-    )
-}
-
-const keys = [
-    "1",
-    "2",
-    "3",
-    "REMOVE",
-
-    "4",
-    "5",
-    "6",
-    "CLEAR",
-
-    "7",
-    "8",
-    "9",
-    "ADD",
-
-    "ABC",
-    "0",
-    "000",
-]
-
-interface KeyboardProps {
-    onAdd?: () => void
-    onValueChange?: Dispatch<SetStateAction<string>>
-    onClose?: () => void
-}
-export function Keyboard({ onAdd, onValueChange, onClose }: KeyboardProps) {
-    const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>) => {
-        e.preventDefault()
-    }
-
-    const handleKeyPress = (key: string) => {
-        switch (key) {
-            case "CLEAR":
-                onValueChange?.("")
-                break
-
-            case "REMOVE":
-                onValueChange?.((prev) => prev.slice(0, -1))
-                break
-
-            case "ADD":
-                onAdd?.()
-                break
-
-            case "ABC":
-                onClose?.()
-                break
-
-            default:
-                onValueChange?.((prev) => prev + key)
-                break
-        }
-    }
-
-    const handleKeyDisable = (key: string) => {
-        if (key === "ADD") return !onAdd
-        if (key === "ABC") return !onClose
-
-        return !onValueChange
-    }
-
-    return (
-        <div className="h-70 p-3 md:h-full lg:hidden">
-            <div className="grid grid-cols-4 grid-rows-4 gap-2 h-full">
-                {keys.map((k) => (
-                    <Button
-                        key={k}
-                        variant={k === "ADD" ? "default" : "outline"}
-                        className={cn(
-                            "w-full h-full active:bg-muted/50!",
-                            k === "ADD" && "row-span-2 active:bg-primary/70!"
-                        )}
-                        onMouseDown={handleMouseDown}
-                        onClick={() => handleKeyPress(k)}
-                        disabled={handleKeyDisable(k)}
-                    >
-                        {k === "REMOVE" ? (
-                            <IconBackspace />
-                        ) : k === "ADD" ? (
-                            <IconPlus />
-                        ) : k === "CLEAR" ? (
-                            <IconLetterC />
-                        ) : (
-                            k
-                        )}
-                    </Button>
-                ))}
             </div>
         </div>
     )

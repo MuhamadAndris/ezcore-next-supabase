@@ -1,7 +1,7 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-    allowedDevOrigins: ["10.196.170.104"],
+    allowedDevOrigins: ["10.44.122.104"],
 
     images: {
         remotePatterns: [

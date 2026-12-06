@@ -22,15 +22,26 @@ import {
 } from "@/components/ui/item"
 import { useMessage } from "@/contexts/message-context"
 import useProducts from "@/hooks/product/use-products"
+import useFullscreen from "@/hooks/use-full-screen"
 
 import { cn, devLog } from "@/lib/utils"
 import { Product } from "@/schemas/product.schema"
-import { IconDeviceFloppy, IconSearch } from "@tabler/icons-react"
+import {
+    IconAspectRatio,
+    IconDeviceFloppy,
+    IconSearch,
+} from "@tabler/icons-react"
 import React, { useEffect, useRef, useState } from "react"
+
+type CartType = {
+    product: Product
+    qty: number
+}
 
 export default function CasierPage() {
     devLog("r casier page")
-    const { products, onSearch } = useProducts()
+    const { isFullscreen, toggle } = useFullscreen()
+    const { products, onSearch, isLoading } = useProducts()
     const { showMessage } = useMessage()
     const [searchDialog, setSearchDialog] = useState(false)
     const [keyword, setKeyword] = useState("")
@@ -38,23 +49,37 @@ export default function CasierPage() {
     const searchRef = useRef<HTMLInputElement>(null)
     const [activeKey, setActiveKey] = useState("")
     const [selected, setSelected] = useState<string | undefined>()
-    const [cart, setCart] = useState<Product[]>([])
+    const [cart, setCart] = useState<CartType[]>([])
 
     const handleSelect = (id: string) => {
         const product = products.find((p) => p.id === Number(id))
         if (!product) return
 
         setCart((prev) => {
-            const exists = prev.some((p) => p.id === product.id)
+            const exists = prev.some((c) => c.product.id === product.id)
 
-            if (exists) return prev
+            if (exists)
+                return prev.map((c) =>
+                    c.product.id === product.id
+                        ? {
+                              ...c,
+                              qty: c.qty + 1,
+                          }
+                        : c
+                )
 
-            return [product, ...prev]
+            return [
+                {
+                    qty: 1,
+                    product: product,
+                },
+                ...prev,
+            ]
         })
 
-        setSearchDialog(false)
         setKeyword("")
         showMessage("Ditambahkan")
+        setSearchDialog(false)
     }
 
     const handlePhysicalKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -79,7 +104,6 @@ export default function CasierPage() {
             setSearchDialog(true)
             return
         }
-        // NOTE, NANTI TINGGAL TAMABIN QTYNYA
         // produk tidak ditemukan: hapus keyword
         if (products.length === 0) {
             setKeyword("")
@@ -93,14 +117,26 @@ export default function CasierPage() {
         )
     }
 
+    const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+        undefined
+    )
+
+    useEffect(() => () => clearTimeout(timeoutRef.current), [])
+
     useEffect(() => {
-        onSearch(keyword)
-    }, [keyword, onSearch])
+        clearTimeout(timeoutRef.current)
+        timeoutRef.current = setTimeout(() => onSearch(keyword), 800)
+    }, [keyword, onSearch, timeoutRef])
 
     return (
         <div className="w-full grid grid-rows-[1fr_auto] md:grid-cols-[1fr_auto]">
             {/* Cart */}
-            <div className="overflow-y-auto relative">
+            <div
+                className={cn(
+                    "relative",
+                    searchDialog ? "overflow-y-hidden" : "overflow-y-auto "
+                )}
+            >
                 {/* Header */}
                 <AppHeader title="Order Page">
                     <AppHeaderAction>
@@ -111,6 +147,12 @@ export default function CasierPage() {
                         >
                             <IconSearch />
                         </Button>
+                        <Button
+                            variant={isFullscreen ? "outline" : "ghost"}
+                            onClick={toggle}
+                        >
+                            <IconAspectRatio />
+                        </Button>
                     </AppHeaderAction>
                 </AppHeader>
 
@@ -119,10 +161,10 @@ export default function CasierPage() {
                     <div className="px-5 py-3">
                         <p className="text-muted-foreground">Daftar Item</p>
                         <div className="space-y-2">
-                            {cart.map((item) => (
+                            {cart.map((c) => (
                                 <CartItem
-                                    key={item.id}
-                                    product={item}
+                                    key={c.product.id}
+                                    product={c.product}
                                     className="bg-popover border-border"
                                 />
                             ))}
@@ -146,6 +188,7 @@ export default function CasierPage() {
                             onClick={(e) => e.stopPropagation()}
                         >
                             <CommandInput
+                                isLoading={isLoading}
                                 ref={searchRef}
                                 autoFocus
                                 value={keyword}

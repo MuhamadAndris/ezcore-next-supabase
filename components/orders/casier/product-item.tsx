@@ -4,6 +4,7 @@ import {
     ItemContent,
     ItemTitle,
     ItemDescription,
+    ItemActions,
 } from "@/components/ui/item"
 import { devLog, formatNumber } from "@/lib/utils"
 import { Product } from "@/schemas/product.schema"
@@ -28,10 +29,13 @@ const ProductItem = memo(
                 </ItemMedia>
                 <ItemContent>
                     <ItemTitle>{desc}</ItemTitle>
-                    <ItemDescription>
-                        Rp{formatNumber(product.normalPrice)}
-                    </ItemDescription>
+                    <ItemDescription>{product.sku}</ItemDescription>
                 </ItemContent>
+                {!children && (
+                    <ItemActions>
+                        <span>Rp{formatNumber(product.normalPrice)}</span>
+                    </ItemActions>
+                )}
                 {children}
             </Item>
         )

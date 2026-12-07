@@ -50,6 +50,9 @@ export default function CasierPage() {
     const [activeKey, setActiveKey] = useState("")
     const [selected, setSelected] = useState<string | undefined>()
     const [cart, setCart] = useState<CartType[]>([])
+    const totalQty = cart.reduce((total, acc) => {
+        return total + acc.qty
+    }, 0)
 
     const handleSelect = (id: string) => {
         const product = products.find((p) => p.id === Number(id))
@@ -104,7 +107,6 @@ export default function CasierPage() {
             setSearchDialog(true)
             return
         }
-        // produk tidak ditemukan: hapus keyword
         if (products.length === 0) {
             setKeyword("")
             searchRef.current?.focus()
@@ -162,11 +164,7 @@ export default function CasierPage() {
                         <p className="text-muted-foreground">Daftar Item</p>
                         <div className="space-y-2">
                             {cart.map((c) => (
-                                <CartItem
-                                    key={c.product.id}
-                                    product={c.product}
-                                    className="bg-popover border-border"
-                                />
+                                <CartItem key={c.product.id} item={c} />
                             ))}
                         </div>
                     </div>
@@ -227,18 +225,17 @@ export default function CasierPage() {
                 <div className="h-full grid grid-rows-[auto_1fr] bg-popover border-border border-l">
                     <Item className="rounded-none border-y-border">
                         <ItemContent className="gap-0">
-                            <ItemDescription>2 barang</ItemDescription>
+                            <ItemDescription>{totalQty} barang</ItemDescription>
                             <ItemTitle>
                                 Rp
-                                <span className="font-bold text-2xl">
-                                    500.000
+                                <span className="font-semibold text-2xl">
+                                    1.150.000
                                 </span>
                             </ItemTitle>
                         </ItemContent>
                         <ItemActions>
-                            <Button size="lg">
-                                <IconDeviceFloppy />
-                                Simpan
+                            <Button size="lg" className="px-5">
+                                Bayar
                             </Button>
                         </ItemActions>
                     </Item>

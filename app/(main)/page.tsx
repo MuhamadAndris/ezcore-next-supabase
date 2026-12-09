@@ -226,7 +226,7 @@ export default function OrderDashbordPage() {
                         <CardTitle>Ringkasan Penjualan Bulanan</CardTitle>
                         <CardAction>
                             <Select items={items} defaultValue={2026}>
-                                <SelectTrigger>
+                                <SelectTrigger aria-label="Ringkasan Penjualan Bulanan Tahun">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>

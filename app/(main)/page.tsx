@@ -1,6 +1,5 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import {
     Card,
     CardAction,
@@ -29,7 +28,6 @@ import {
     IconUserSquareRounded,
     IconWallet,
 } from "@tabler/icons-react"
-import Link from "next/link"
 import {
     ChartContainer,
     ChartTooltip,

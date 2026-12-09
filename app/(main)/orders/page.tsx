@@ -2,7 +2,6 @@
 
 import OrderHistory from "@/components/orders/order-history/order-history"
 import AppHeader, { AppHeaderAction } from "@/components/ui/app-header"
-import { Button } from "@/components/ui/button"
 import LinkButton from "@/components/ui/link-button"
 import { OrderPageProvider } from "@/contexts/order/order-page-context"
 

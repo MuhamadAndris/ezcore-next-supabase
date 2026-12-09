@@ -4,8 +4,6 @@ import "./globals.css"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "next-themes"
 import { Toaster } from "@/components/ui/toast"
-import { MessageProvider } from "@/contexts/message-context"
-import { ModalProvider } from "@/contexts/modal-context"
 import { FullscreenProvider } from "@/contexts/fullscreen-context"
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -45,11 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         disableTransitionOnChange
                     >
                         <FullscreenProvider>
-                            <ModalProvider>
-                                <MessageProvider>{children}</MessageProvider>
-
-                                <Toaster />
-                            </ModalProvider>
+                            {children}
+                            <Toaster />
                         </FullscreenProvider>
                     </ThemeProvider>
                 </main>

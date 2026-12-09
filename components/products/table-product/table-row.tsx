@@ -7,7 +7,8 @@ import {
     ItemMedia,
     ItemTitle,
 } from "../../ui/item"
-import { devLog, formatNumber } from "@/lib/utils"
+import { devLog } from "@/lib/utils"
+import { formatNumber } from "@/lib/format"
 import { Popover, PopoverTrigger } from "../../ui/popover"
 import {
     IconDotsVertical,

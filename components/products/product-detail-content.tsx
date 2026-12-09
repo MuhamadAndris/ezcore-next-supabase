@@ -11,7 +11,7 @@ import {
     ItemDescription,
     ItemTitle,
 } from "../ui/item"
-import { formatNumber } from "@/lib/utils"
+import { formatNumber } from "@/lib/format"
 import React from "react"
 import AppHeader, { AppHeaderAction } from "../ui/app-header"
 import { Card, CardContent, CardFooter } from "../ui/card"

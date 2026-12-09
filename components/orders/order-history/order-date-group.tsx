@@ -7,7 +7,8 @@ import {
     CardContent,
     CardFooter,
 } from "@/components/ui/card"
-import { cn, formatNumber } from "@/lib/utils"
+import { cn } from "@/lib/utils"
+import { formatNumber } from "@/lib/format"
 import { Order } from "@/schemas/order.schema"
 import { useState } from "react"
 import { OrderCard } from "./order-card"

@@ -7,13 +7,9 @@ import {
     ItemMedia,
     ItemTitle,
 } from "@/components/ui/item"
-import {
-    cn,
-    devLog,
-    formatNumber,
-    generateInitial,
-    parseNumber,
-} from "@/lib/utils"
+import { cn, devLog, generateInitial } from "@/lib/utils"
+
+import { formatNumber, parseNumber } from "@/lib/format"
 import { IconEdit, IconMinus, IconPlus, IconTrash } from "@tabler/icons-react"
 import { memo, useState } from "react"
 import { Button } from "@/components/ui/button"

@@ -6,7 +6,8 @@ import {
     ItemDescription,
     ItemActions,
 } from "@/components/ui/item"
-import { cn, devLog, formatNumber, generateInitial } from "@/lib/utils"
+import { cn, devLog, generateInitial } from "@/lib/utils"
+import { formatNumber } from "@/lib/format"
 import { Product } from "@/schemas/product.schema"
 import { memo } from "react"
 

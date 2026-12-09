@@ -9,7 +9,7 @@ import {
     ItemDescription,
     ItemActions,
 } from "@/components/ui/item"
-import { formatNumber } from "@/lib/utils"
+import { formatNumber } from "@/lib/format"
 import { IconChevronDown } from "@tabler/icons-react"
 import { OrderProductList } from "./order-product-list"
 

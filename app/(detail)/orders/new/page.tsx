@@ -10,7 +10,8 @@ import {
     ItemDescription,
     ItemTitle,
 } from "@/components/ui/item"
-import { cn, devLog, formatNumber } from "@/lib/utils"
+import { cn, devLog } from "@/lib/utils"
+import { formatNumber } from "@/lib/format"
 import { useOrderCart } from "@/hooks/order/use-order-cart"
 import { useState } from "react"
 import { Items } from "@/components/orders/order-new/items"

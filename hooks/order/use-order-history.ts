@@ -14,7 +14,7 @@ export function useOrderHistory() {
                 .from("orders")
                 .select(
                     `
-                        id, paymentProof, totalQty, subTotal, createdAt, purchasedAt,
+                        id, paymentProof, totalQty, totalAmount, createdAt, purchasedAt,
                         users (id, name),
                         orderItems(
                             productId, name, color, size, normalPrice, qty

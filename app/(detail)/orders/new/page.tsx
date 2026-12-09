@@ -29,7 +29,10 @@ export default function CasierPage() {
         totalItem,
         cartActions,
         orderDate,
+        isLoading,
         setOrderDate,
+        setSaleByUserId,
+        submitOrder,
     } = useOrderCart()
 
     // dialog
@@ -105,8 +108,13 @@ export default function CasierPage() {
                             </ItemTitle>
                         </ItemContent>
                         <ItemActions>
-                            <Button size="lg" className="px-5">
-                                Bayar
+                            <Button
+                                size="lg"
+                                className="px-5"
+                                disabled={isLoading || totalItem < 1}
+                                onClick={submitOrder}
+                            >
+                                {isLoading ? "Menyimpan..." : "Place Order"}
                             </Button>
                         </ItemActions>
                     </Item>

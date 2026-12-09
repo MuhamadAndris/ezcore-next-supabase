@@ -7,7 +7,7 @@ export const orderBaseSchema = z.object({
     saleByUserId: z.number().int().nonnegative(),
     paymentProof: z.string().nullable(),
     totalQty: z.number().int().nonnegative(),
-    subTotal: z.number().int().nonnegative(),
+    totalAmount: z.number().int().nonnegative(),
     createdAt: z.string(),
     purchasedAt: z.string(),
 })
@@ -42,7 +42,20 @@ export const orderSchema = orderBaseSchema
         ),
     })
 
+export const insertOrderSchema = orderBaseSchema.pick({
+    saleByUserId: true,
+    totalQty: true,
+    totalAmount: true,
+})
+
+export const insertOrderItemSchema = orderBaseItem.omit({
+    id: true,
+    orderId: true,
+})
+
 export type OrderBase = z.infer<typeof orderBaseSchema>
 export type Order = z.infer<typeof orderSchema>
 export type OrderBaseItem = z.infer<typeof orderBaseItem>
 export type OrderItem = Order["orderItems"][0]
+export type InsertOrder = z.infer<typeof insertOrderSchema>
+export type InsertOrderItem = z.infer<typeof insertOrderItemSchema>

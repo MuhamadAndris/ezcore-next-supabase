@@ -1,3 +1,10 @@
+import { toast } from "@/components/ui/toast"
+import { createClient } from "@/lib/client"
+import { devError, devLog } from "@/lib/utils"
+import {
+    insertOrderItemSchema,
+    insertOrderSchema,
+} from "@/schemas/order.schema"
 import { Product } from "@/schemas/product.schema"
 import { useCallback, useState } from "react"
 
@@ -9,6 +16,7 @@ type CartType = {
 export function useOrderCart() {
     const [cart, setCart] = useState<CartType[]>([])
     const [orderDate, setOrderDate] = useState<Date | undefined>(undefined)
+    const [saleByUserId, setSaleByUserId] = useState<number>(1) // note: nanti ganti dengan session
     const totalQty = cart.reduce((total, acc) => {
         return total + acc.qty
     }, 0)
@@ -17,6 +25,7 @@ export function useOrderCart() {
         const price = item.product.normalPrice
         return acc + price * item.qty
     }, 0)
+    const [isLoading, setIsLoading] = useState(false)
 
     const handleAddItem = useCallback((product: Product) => {
         setCart((prev) => {
@@ -90,13 +99,63 @@ export function useOrderCart() {
         )
     }, [])
 
+    const handleSubmitOrder = useCallback(async () => {
+        if (isLoading || totalItem < 1) return
+
+        try {
+            setIsLoading(true)
+
+            const supabase = createClient()
+
+            // 1. Validate order
+            const parsedOrder = insertOrderSchema.parse({
+                saleByUserId,
+                totalAmount,
+                totalQty,
+            })
+
+            // 2. Prepare order items
+            const newOrderItems = cart.map(({ product, qty }) => {
+                const { id, ...productItem } = product
+
+                return {
+                    ...productItem,
+                    productId: id,
+                    qty,
+                }
+            })
+
+            // 3. Validate order items
+            // orderId akan dibuat oleh database
+            const parsedOrderItems = insertOrderItemSchema
+                .array()
+                .parse(newOrderItems)
+
+            // 4. Execute RPC
+            const { error } = await supabase.rpc("create_order", {
+                p_order: parsedOrder,
+                p_items: parsedOrderItems,
+            })
+
+            if (error) throw error
+            setCart([])
+        } catch (err) {
+            devError(err)
+        } finally {
+            setIsLoading(false)
+        }
+    }, [isLoading, saleByUserId, totalAmount, totalQty, cart])
+
     return {
         items: cart,
         totalAmount,
         totalItem,
         totalQty,
         orderDate,
+        isLoading,
         setOrderDate,
+        setSaleByUserId,
+        submitOrder: handleSubmitOrder,
         cartActions: {
             addItem: handleAddItem,
             deleteItem: handleDeleteItem,

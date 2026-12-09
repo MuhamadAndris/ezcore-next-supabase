@@ -1,6 +1,6 @@
 import { toast } from "@/components/ui/toast"
 import { createClient } from "@/lib/client"
-import { devError, devLog } from "@/lib/utils"
+import { devError } from "@/lib/utils"
 import {
     insertOrderItemSchema,
     insertOrderSchema,
@@ -101,6 +101,10 @@ export function useOrderCart() {
 
     const handleSubmitOrder = useCallback(async () => {
         if (isLoading || totalItem < 1) return
+        const toastId = toast.add({
+            type: "loading",
+            description: "Menyimpan...",
+        })
 
         try {
             setIsLoading(true)
@@ -139,12 +143,20 @@ export function useOrderCart() {
 
             if (error) throw error
             setCart([])
+            toast.update(toastId, {
+                type: "success",
+                description: "Berhasil menyimpan pesanan.",
+            })
         } catch (err) {
             devError(err)
+            toast.update(toastId, {
+                type: "error",
+                description: "Gagal menyimpan pesanan!",
+            })
         } finally {
             setIsLoading(false)
         }
-    }, [isLoading, saleByUserId, totalAmount, totalQty, cart])
+    }, [isLoading, saleByUserId, totalAmount, totalQty, cart, totalItem])
 
     return {
         items: cart,

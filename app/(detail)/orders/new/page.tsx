@@ -80,6 +80,7 @@ export default function CasierPage() {
                                     id: 1,
                                     name: "Muhamad Andris",
                                 }}
+                                onSelect={(user) => setSaleByUserId(user.id)}
                             />
                         </div>
                         {/* selected item - desktop */}

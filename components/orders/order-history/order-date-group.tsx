@@ -28,7 +28,7 @@ export function OrderDateGroup({
 
     const total = formatNumber(
         items.reduce((acc, current) => {
-            return acc + current.subTotal
+            return acc + current.totalAmount
         }, 0)
     )
     const totalBon = items.length

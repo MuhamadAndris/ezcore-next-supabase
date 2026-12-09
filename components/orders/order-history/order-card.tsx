@@ -82,7 +82,7 @@ export function OrderCardHeader({
             <ItemActions className="gap-1">
                 <span className="text-muted-foreground">Rp</span>
                 <span className="text-muted-foreground">
-                    {formatNumber(order.subTotal)}
+                    {formatNumber(order.totalAmount)}
                 </span>
             </ItemActions>
         </Item>

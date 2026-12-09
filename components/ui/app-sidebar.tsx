@@ -24,18 +24,21 @@ import { usePathname } from "next/navigation"
 export const items = [
     {
         title: "Dashboard",
+        label: "Halaman Dashboard",
         url: "/",
         icon: IconCategory,
         iconFilled: IconCategoryFilled,
     },
     {
         title: "Orders",
+        label: "Halaman Order",
         url: "/orders",
         icon: IconShoppingCart,
         iconFilled: IconShoppingCartFilled,
     },
     {
         title: "Products",
+        label: "Halaman produk",
         url: "/products",
         icon: IconBriefcase,
         iconFilled: IconBriefcaseFilled,
@@ -65,7 +68,12 @@ export function AppSidebar() {
                                 className="flex justify-center"
                             >
                                 <SidebarMenuButton
-                                    render={<Link href={item.url} />}
+                                    render={
+                                        <Link
+                                            aria-label={item.label}
+                                            href={item.url}
+                                        />
+                                    }
                                     isActive={isActive}
                                 >
                                     {isActive ? (

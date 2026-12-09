@@ -17,6 +17,7 @@ export default function AppMobileSidebar() {
                 return (
                     <div key={item.title} className="flex-1 ">
                         <Link
+                            aria-label={item.label}
                             href={item.url}
                             className={cn(
                                 "w-full flex justify-center p-2 rounded-md",

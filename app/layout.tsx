@@ -39,26 +39,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             )}
         >
             <body className="h-dvh flex flex-col">
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                    disableTransitionOnChange
-                >
-                    <FullscreenProvider>
-                        <SidebarProvider defaultOpen={false}>
-                            <ModalProvider>
-                                <TooltipProvider>
-                                    <MessageProvider>
-                                        {children}
-                                    </MessageProvider>
-                                </TooltipProvider>
+                <main>
+                    <ThemeProvider
+                        attribute="class"
+                        defaultTheme="system"
+                        enableSystem
+                        disableTransitionOnChange
+                    >
+                        <FullscreenProvider>
+                            <SidebarProvider defaultOpen={false}>
+                                <ModalProvider>
+                                    <TooltipProvider>
+                                        <MessageProvider>
+                                            {children}
+                                        </MessageProvider>
+                                    </TooltipProvider>
 
-                                <Toaster />
-                            </ModalProvider>
-                        </SidebarProvider>
-                    </FullscreenProvider>
-                </ThemeProvider>
+                                    <Toaster />
+                                </ModalProvider>
+                            </SidebarProvider>
+                        </FullscreenProvider>
+                    </ThemeProvider>
+                </main>
             </body>
         </html>
     )

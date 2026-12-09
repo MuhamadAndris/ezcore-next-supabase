@@ -54,6 +54,7 @@ import {
     ItemMedia,
     ItemTitle,
 } from "@/components/ui/item"
+import LinkButton from "@/components/ui/link-button"
 
 const items = [
     {
@@ -115,9 +116,7 @@ export default function OrderDashbordPage() {
                         Lacak performa toko dan kesehatan inventaris Anda
                     </CardDescription>
                     <CardAction>
-                        <Button>
-                            <Link href="/orders/new">Order Baru</Link>
-                        </Button>
+                        <LinkButton href="/orders/new">Order Baru</LinkButton>
                     </CardAction>
                 </CardHeader>
             </Card>
@@ -410,20 +409,25 @@ export default function OrderDashbordPage() {
                 <CardHeader className="border-b">
                     <CardTitle>Riwayat Transaksi</CardTitle>
                     <CardAction>
-                        <Link href="/orders/new">
-                            <Button>
-                                <IconPlus />
-                            </Button>
-                        </Link>
+                        <LinkButton
+                            href="/orders/new"
+                            size="icon"
+                            aria-label="Buat order"
+                        >
+                            <IconPlus />
+                        </LinkButton>
                     </CardAction>
                 </CardHeader>
 
                 <CardFooter>
-                    <Link href="/orders" className="ml-auto">
-                        <Button variant="outline">
-                            Tampilkan lebih banyak
-                        </Button>
-                    </Link>
+                    <LinkButton
+                        href="/orders"
+                        className="ml-auto"
+                        variant="outline"
+                        aria-label="Tampilkan daftar prdouk lebih banyak"
+                    >
+                        Tampilkan lebih banyak
+                    </LinkButton>
                 </CardFooter>
             </Card>
         </div>

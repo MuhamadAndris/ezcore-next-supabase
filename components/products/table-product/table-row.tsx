@@ -52,7 +52,10 @@ const TableRow = memo(({ product }: TableRowProps) => {
                 />
             </ItemMedia>
             <ItemContent className="min-w-0 flex-1">
-                <Link href={`/products/${product.id}`}>
+                <Link
+                    href={`/products/${product.id}`}
+                    aria-label={`Lihat detail produk ${product.name}`}
+                >
                     <ItemTitle className="max-w-[70%] ">
                         <p className="truncate">{productDesc}</p>
                     </ItemTitle>

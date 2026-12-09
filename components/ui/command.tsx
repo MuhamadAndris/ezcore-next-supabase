@@ -12,7 +12,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog"
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
-import { IconSearch, IconCheck } from "@tabler/icons-react"
+import { IconSearch } from "@tabler/icons-react"
 import { Spinner } from "./spinner"
 
 function Command({
@@ -72,7 +72,7 @@ interface CommandInputProps extends React.ComponentProps<
 
 function CommandInput({ className, isLoading, ...props }: CommandInputProps) {
     return (
-        <div data-slot="command-input-wrapper" className="p-1 pb-0">
+        <div data-slot="command-input-wrapper" className="">
             <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
                 <CommandPrimitive.Input
                     data-slot="command-input"
@@ -167,7 +167,7 @@ function CommandItem({
             {...props}
         >
             {children}
-            <IconCheck className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+            {/* <IconCheck className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" /> */}
         </CommandPrimitive.Item>
     )
 }

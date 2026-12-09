@@ -18,7 +18,7 @@ export default function useProducts() {
     const [filter, setFilter] = useState<ProductFilter>({})
     const [products, setProducts] = useState<Product[]>([])
     const [keyword, setKeyword] = useState("")
-    const [isLoading, setIsLoading] = useState(true)
+    const [isLoading, setIsLoading] = useState(false)
     const [selectedProduct, setSelectedProduct] = useState<Product>({
         id: 0,
         sku: "",
@@ -121,6 +121,7 @@ export default function useProducts() {
 
     const onSearch = useCallback(
         (kw: string) => {
+            if (kw.trim() === "") return
             setKeyword(kw)
             fetchProduct(filter, kw)
         },

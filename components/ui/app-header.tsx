@@ -5,17 +5,20 @@ import { cn } from "@/lib/utils"
 interface AppHeaderProps {
     children?: ReactNode
     title?: string
+    className?: string
 }
 
-export default function AppHeader({ children, title }: AppHeaderProps) {
+export default function AppHeader({
+    children,
+    title,
+    className,
+}: AppHeaderProps) {
     return (
         <nav
-            className="
-            bg-popover py-2 px-4
-            flex flex-col gap-2
-            sticky top-0 z-10
-            border-b
-        "
+            className={cn(
+                "bg-popover py-2 px-4 flex flex-col gap-2 sticky top-0 z-10 border-b",
+                className
+            )}
         >
             <div className="flex items-center justify-between gap-3">
                 <div className="flex-1 flex gap-2 items-center">

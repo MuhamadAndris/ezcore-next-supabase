@@ -1,36 +1,61 @@
+import { toast } from "@/components/ui/toast"
 import { createClient } from "@/lib/client"
-import getStoreUsers from "@/lib/query/user"
 import { devError } from "@/lib/utils"
-import { useEffect, useState } from "react"
+import { useRef } from "react"
 
 const supabse = createClient()
-type StoreUsers = Awaited<ReturnType<typeof getStoreUsers>>
 
-const useStoreUsers = (storeId: number | undefined) => {
-    const [users, setUsers] = useState<StoreUsers>([])
+const CACHE_DURATION = 5 * 60 * 1000 // 5 MENIT
 
-    useEffect(() => {
-        if (!storeId) return
+const useUser = () => {
+    const lastFetchRef = useRef<number | null>(null)
 
-        let canceld = false
+    const getUserByStore = async (storeId: number) => {
+        const lastFetch = lastFetchRef.current
 
-        const load = async (id: number) => {
-            try {
-                const data = await getStoreUsers(supabse, id)
-                if (!canceld) setUsers(data)
-            } catch (err) {
-                devError(err)
+        if (lastFetch !== null) {
+            const elapsed = Date.now() - lastFetch
+
+            if (elapsed < CACHE_DURATION) return null
+        }
+
+        try {
+            const { data, error } = await supabse
+                .from("userStores")
+                .select("users (id, name)")
+                .eq("storeId", storeId)
+
+            if (error) throw error
+
+            if (!data) {
+                toast.add({
+                    type: "error",
+                    description: "User tidak ditemukan!",
+                })
+                return null
             }
+
+            lastFetchRef.current = Date.now()
+            return data.flatMap((row) => {
+                const store = row.users as unknown as {
+                    id: number
+                    name: string
+                } | null
+                return store ? [store] : []
+            })
+        } catch (err) {
+            devError(err)
+            toast.add({
+                type: "error",
+                description: "Gagal memuat daftar user!",
+            })
+            return null
         }
+    }
 
-        load(storeId)
-
-        return () => {
-            canceld = true
-        }
-    }, [storeId])
-
-    return { users }
+    return {
+        getUserByStore,
+    }
 }
 
-export default useStoreUsers
+export default useUser

@@ -13,6 +13,10 @@ export function formatNumber(value: number): string {
     return value.toLocaleString("id-ID")
 }
 
+export function parseNumber(value: string): number {
+    return Number(value.replace(/\./g, ""))
+}
+
 export function formatDate(
     date: Date | string,
     newFormat: string = "PPP"
@@ -21,8 +25,6 @@ export function formatDate(
         locale: id,
     })
 }
-
-export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export function devLog(...args: unknown[]) {
     if (process.env.NODE_ENV === "development") {
@@ -64,4 +66,12 @@ export async function compressImage(file: File) {
 export function generateFileName(file: File): string {
     const fileExt = file.name.split(".").pop()
     return `${crypto.randomUUID()}.${fileExt}`
+}
+
+export function generateInitial(text: string, length: number = 2) {
+    return text
+        .split(" ")
+        .map((word) => word[0])
+        .join("")
+        .slice(0, length)
 }

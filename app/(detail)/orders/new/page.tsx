@@ -63,7 +63,7 @@ export default function CasierPage() {
             </div>
 
             {/* info */}
-            <div className="w-full md:max-w-120 z-50">
+            <div className="w-full md:w-90 z-50">
                 <div className="h-full flex flex-col bg-popover border-border border-l">
                     <div className="flex-1 min-h-0 overflow-y-auto">
                         <div className="flex md:flex-col gap-3 pt-4 px-3 border-t">

@@ -1,6 +1,16 @@
-import { ReactNode } from "@tabler/icons-react"
+import { IconDotsVertical, ReactNode } from "@tabler/icons-react"
 import BackButton from "./back-button"
 import { cn } from "@/lib/utils"
+import {
+    DropdownMenu,
+    DropdownMenuCheckboxItem,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuLabel,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useFullscreen } from "@/contexts/fullscreen-context"
+import { Button } from "./button"
 
 interface AppHeaderProps {
     children?: ReactNode
@@ -37,9 +47,30 @@ export function AppHeaderAction({
     className,
     ...props
 }: React.ComponentProps<"div">) {
+    const { isFullscreen, toggle } = useFullscreen()
     return (
         <div className={cn("flex gap-1", className)} {...props}>
             {children}
+            <DropdownMenu>
+                <DropdownMenuTrigger
+                    render={
+                        <Button variant="ghost" size="icon">
+                            <IconDotsVertical />
+                        </Button>
+                    }
+                />
+                <DropdownMenuContent>
+                    <DropdownMenuGroup>
+                        <DropdownMenuLabel>View</DropdownMenuLabel>
+                        <DropdownMenuCheckboxItem
+                            onCheckedChange={toggle}
+                            checked={isFullscreen}
+                        >
+                            Full screen
+                        </DropdownMenuCheckboxItem>
+                    </DropdownMenuGroup>
+                </DropdownMenuContent>
+            </DropdownMenu>
         </div>
     )
 }

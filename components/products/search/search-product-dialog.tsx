@@ -21,7 +21,7 @@ interface SearchProductDialogProps {
     onOpenChange?: (open: boolean) => void
 }
 
-export function SearchProductDialog({
+export default function SearchProductDialog({
     onSelect,
     open,
     onOpenChange,

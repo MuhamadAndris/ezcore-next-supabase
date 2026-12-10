@@ -1,4 +1,3 @@
-import { UploadProof, ViewProof } from "@/components/modal/proof-modal"
 import { Button } from "@/components/ui/button"
 import { CardContent, CardFooter } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -17,8 +16,12 @@ import { formatNumber } from "@/lib/format"
 import { Order, OrderItem } from "@/schemas/order.schema"
 import { IconReceipt, IconLuggage, IconCameraPlus } from "@tabler/icons-react"
 import { useRef } from "react"
+import dynamic from "next/dynamic"
 
 export function OrderProductList({ order }: { order: Order }) {
+    const ViewProof = dynamic(() => import("@/components/modal/view-proof"))
+    const UploadProof = dynamic(() => import("@/components/modal/upload-proof"))
+
     const { openModal, closeModal } = useModal()
     const { reloadPage } = useOrderPage()
 

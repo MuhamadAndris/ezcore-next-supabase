@@ -14,35 +14,13 @@ import {
     ProgressLabel,
     ProgressValue,
 } from "@/components/ui/progress"
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select"
+
 import {
     IconPlus,
     IconTrendingUp,
     IconUserSquareRounded,
     IconWallet,
 } from "@tabler/icons-react"
-import {
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
-    type ChartConfig,
-} from "@/components/ui/chart"
-import {
-    BarChart,
-    Bar,
-    CartesianGrid,
-    XAxis,
-    PieChart,
-    Pie,
-    Label,
-} from "recharts"
 import { Separator } from "@/components/ui/separator"
 import {
     Item,
@@ -53,53 +31,18 @@ import {
     ItemTitle,
 } from "@/components/ui/item"
 import LinkButton from "@/components/ui/link-button"
+import dynamic from "next/dynamic"
 
-const items = [
+const SalesChart = dynamic(() => import("@/components/chart/sales-chart"), {
+    loading: () => <p>Memuat chart...</p>,
+})
+
+const SalesCategoryChart = dynamic(
+    () => import("@/components/chart/sales-category-chart"),
     {
-        label: 2026,
-        value: 2026,
-    },
-    {
-        label: 2025,
-        value: 2025,
-    },
-]
-
-const chartData = [
-    { brand: "LOJEL", sales: 50000000, fill: "var(--color-LOJEL)" },
-    { brand: "AT", sales: 40000000, fill: "var(--color-AT)" },
-]
-
-const chartConfig = {
-    LOJEL: {
-        label: "LOJEL",
-        color: "var(--chart-1)",
-    },
-    AT: {
-        label: "American Tourister",
-        color: "var(--chart-2)",
-    },
-} satisfies ChartConfig
-
-const salesYearly = [
-    { month: "January", 2026: 186, 2025: 80 },
-    { month: "February", 2026: 305, 2025: 200 },
-    { month: "March", 2026: 237, 2025: 120 },
-    { month: "April", 2026: 73, 2025: 190 },
-    { month: "May", 2026: 209, 2025: 130 },
-    { month: "June", 2026: 214, 2025: 140 },
-]
-
-const salesLastYearConfig = {
-    2026: {
-        label: "2026",
-        color: "#2563eb",
-    },
-    2025: {
-        label: "2025",
-        color: "#60a5fa",
-    },
-} satisfies ChartConfig
+        loading: () => <p>Memuat chart...</p>,
+    }
+)
 
 export default function OrderDashbordPage() {
     return (
@@ -221,159 +164,11 @@ export default function OrderDashbordPage() {
             {/* Chart */}
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(400px,1fr)_1fr] gap-4">
                 {/* Sales Yearly */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Ringkasan Penjualan Bulanan</CardTitle>
-                        <CardAction>
-                            <Select items={items} defaultValue={2026}>
-                                <SelectTrigger aria-label="Ringkasan Penjualan Bulanan Tahun">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectGroup>
-                                        {items.map((item) => (
-                                            <SelectItem
-                                                key={item.value}
-                                                value={item.value}
-                                            >
-                                                {item.label}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectGroup>
-                                </SelectContent>
-                            </Select>
-                        </CardAction>
-                    </CardHeader>
-                    <CardContent className="flex-1  p-0">
-                        <ChartContainer
-                            config={salesLastYearConfig}
-                            className="md:min-h-80 w-full h-full"
-                        >
-                            <BarChart accessibilityLayer data={salesYearly}>
-                                <CartesianGrid vertical={false} />
-                                {/* <YAxis /> */}
-                                <XAxis
-                                    dataKey="month"
-                                    tickLine={false}
-                                    tickMargin={10}
-                                    axisLine={false}
-                                    tickFormatter={(value) => value.slice(0, 3)}
-                                />
-                                <Bar
-                                    dataKey="2026"
-                                    fill="var(--color-2025)"
-                                    radius={4}
-                                />
-                                <Bar
-                                    dataKey="2025"
-                                    fill="var(--color-2026)"
-                                    radius={4}
-                                />
-                                <ChartTooltip
-                                    content={<ChartTooltipContent />}
-                                />
-                            </BarChart>
-                        </ChartContainer>
-                    </CardContent>
-                </Card>
+                <SalesChart />
 
                 <div className="grid gap-4 md:grid-cols-2">
                     {/* Sales per category */}
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Sales Per-Category</CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex justify-center p-0">
-                            <ChartContainer
-                                config={chartConfig}
-                                className="mx-auto aspect-square max-h-62.5 w-full"
-                            >
-                                <PieChart>
-                                    <Pie
-                                        data={chartData}
-                                        dataKey="sales"
-                                        nameKey="brand"
-                                        innerRadius={65}
-                                        outerRadius={100}
-                                        paddingAngle={1}
-                                    >
-                                        <Label
-                                            content={({ viewBox }) => {
-                                                if (
-                                                    viewBox &&
-                                                    "cx" in viewBox &&
-                                                    "cy" in viewBox
-                                                ) {
-                                                    return (
-                                                        <text
-                                                            x={viewBox.cx}
-                                                            y={viewBox.cy}
-                                                            textAnchor="middle"
-                                                            dominantBaseline="middle"
-                                                        >
-                                                            <tspan
-                                                                x={viewBox.cx}
-                                                                y={
-                                                                    viewBox.cy -
-                                                                    8
-                                                                }
-                                                                className="fill-foreground text-xl font-bold"
-                                                            >
-                                                                Rp90 Jt
-                                                            </tspan>
-                                                            <tspan
-                                                                x={viewBox.cx}
-                                                                y={
-                                                                    viewBox.cy +
-                                                                    16
-                                                                }
-                                                                className="fill-muted-foreground text-xs"
-                                                            >
-                                                                Total Penjualan
-                                                            </tspan>
-                                                        </text>
-                                                    )
-                                                }
-                                            }}
-                                        />
-                                    </Pie>
-                                    <ChartTooltip
-                                        content={<ChartTooltipContent />}
-                                    />
-                                </PieChart>
-                            </ChartContainer>
-                        </CardContent>
-
-                        <Separator />
-
-                        {/* Informasi tambahan */}
-                        <CardContent className="space-y-4 p-5">
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">
-                                    Total Transaksi
-                                </span>
-                                <span className="font-semibold">125</span>
-                            </div>
-
-                            <Separator />
-
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">
-                                    Rata-rata Penjualan
-                                </span>
-                                <span className="font-semibold">Rp720 Rb</span>
-                            </div>
-
-                            <Separator />
-
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">
-                                    Brand Terlaris
-                                </span>
-                                <span className="font-semibold">LOJEL</span>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <SalesCategoryChart />
 
                     {/* Top 5 Sales */}
                     <Card>

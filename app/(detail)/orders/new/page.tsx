@@ -1,7 +1,6 @@
 "use client"
 
 import { Header } from "@/components/orders/order-new/header"
-import { SearchProductDialog } from "@/components/products/search/search-product-dialog"
 import { Button } from "@/components/ui/button"
 import {
     Item,
@@ -18,6 +17,11 @@ import { Items } from "@/components/orders/order-new/items"
 import SelectDate from "@/components/orders/order-new/select-date"
 import { useIsMobile } from "@/hooks/use-mobile"
 import SelectUser from "@/components/orders/order-new/select-saler"
+import dynamic from "next/dynamic"
+
+const SearchProductDialog = dynamic(
+    () => import("@/components/products/search/search-product-dialog")
+)
 
 export default function CasierPage() {
     devLog("r casier page")

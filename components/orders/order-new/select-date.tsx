@@ -7,7 +7,6 @@ import {
     DrawerHeader,
     DrawerTitle,
 } from "@/components/ui/drawer"
-import { Calendar } from "@/components/ui/calendar"
 
 import { devLog } from "@/lib/utils"
 import { formatDate } from "@/lib/format"
@@ -23,6 +22,7 @@ import {
 import { isBefore, isToday, startOfDay } from "date-fns"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
+import dynamic from "next/dynamic"
 
 interface SelectDateProps {
     defaultDate?: Date
@@ -32,6 +32,10 @@ interface SelectDateProps {
 const SelectDate = memo(
     ({ defaultDate = new Date(), onSelect }: SelectDateProps) => {
         devLog("render select date")
+
+        const Calendar = dynamic(() =>
+            import("@/components/ui/calendar").then((mod) => mod.Calendar)
+        )
 
         const [open, setOpen] = useState(false)
         const [date, setDate] = useState<Date>(defaultDate)

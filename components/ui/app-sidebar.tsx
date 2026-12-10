@@ -72,6 +72,11 @@ export function AppSidebar() {
                                         <Link
                                             aria-label={item.label}
                                             href={item.url}
+                                            prefetch={
+                                                item.title === "Products"
+                                                    ? true
+                                                    : "auto"
+                                            }
                                         />
                                     }
                                     isActive={isActive}

@@ -34,8 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 "font-sans"
             )}
         >
-            <body className="h-dvh flex flex-col">
-                <main>
+            <body>
+                <main className="h-dvh flex flex-col">
                     <ThemeProvider
                         attribute="class"
                         defaultTheme="system"

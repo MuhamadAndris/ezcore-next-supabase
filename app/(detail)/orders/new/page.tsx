@@ -46,7 +46,7 @@ export default function CasierPage() {
     const isMobile = useIsMobile()
 
     return (
-        <div className="w-full grid grid-rows-[1fr_auto] md:grid-rows-1 md:grid-cols-[1fr_auto]">
+        <div className="flex-1 max-h-dvh w-full grid grid-rows-[1fr_auto] md:grid-rows-1 md:grid-cols-[1fr_auto]">
             <div
                 className={cn(
                     "relative",

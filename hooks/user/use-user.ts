@@ -1,48 +1,31 @@
 import { toast } from "@/components/ui/toast"
-import { createClient } from "@/lib/client"
+import { getUsersByStoreQuery, StoreUser } from "@/lib/query/user"
 import { devError } from "@/lib/utils"
-import { useRef } from "react"
-
-const supabse = createClient()
+import { useCallback, useRef } from "react"
 
 const CACHE_DURATION = 5 * 60 * 1000 // 5 MENIT
 
 const useUser = () => {
-    const lastFetchRef = useRef<number | null>(null)
+    const cacheRef = useRef<
+        Map<number, { data: StoreUser[]; fetchedAt: number }>
+    >(new Map())
 
-    const getUserByStore = async (storeId: number) => {
-        const lastFetch = lastFetchRef.current
+    const getUserByStore = useCallback(async (storeId: number) => {
+        const cached = cacheRef.current.get(storeId)
 
-        if (lastFetch !== null) {
-            const elapsed = Date.now() - lastFetch
-
-            if (elapsed < CACHE_DURATION) return null
+        if (cached && Date.now() - cached.fetchedAt < CACHE_DURATION) {
+            return cached.data
         }
 
         try {
-            const { data, error } = await supabse
-                .from("userStores")
-                .select("users (id, name)")
-                .eq("storeId", storeId)
+            const users = await getUsersByStoreQuery(storeId)
 
-            if (error) throw error
-
-            if (!data) {
-                toast.add({
-                    type: "error",
-                    description: "User tidak ditemukan!",
-                })
-                return null
-            }
-
-            lastFetchRef.current = Date.now()
-            return data.flatMap((row) => {
-                const store = row.users as unknown as {
-                    id: number
-                    name: string
-                } | null
-                return store ? [store] : []
+            cacheRef.current.set(storeId, {
+                data: users,
+                fetchedAt: Date.now(),
             })
+
+            return users
         } catch (err) {
             devError(err)
             toast.add({
@@ -51,7 +34,7 @@ const useUser = () => {
             })
             return null
         }
-    }
+    }, [])
 
     return {
         getUserByStore,

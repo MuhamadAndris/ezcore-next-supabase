@@ -1,25 +1,30 @@
-"use client"
+import type { Metadata } from "next"
+import FormBaseProduct from "@/components/products/form-base-product"
+import FormImageProduct from "@/components/products/form-image-product"
+import FormPriceProduct from "@/components/products/form-price-product"
+import AppBreadcrumb, {
+    AppBreadcrumbMenu,
+} from "@/components/ui/app-breadcrumb"
+import { Button } from "@/components/ui/button"
+import { FieldGroup } from "@/components/ui/field"
+import Link from "next/link"
 
-import FormBaseProduct from "@/components/products/form-base-product";
-import FormImageProduct from "@/components/products/form-image-product";
-import FormPriceProduct from "@/components/products/form-price-product";
-import AppBreadcrumb, { AppBreadcrumbMenu } from "@/components/ui/app-breadcrumb";
-import { Button } from "@/components/ui/button";
-import { FieldGroup } from "@/components/ui/field";
-import Link from "next/link";
+export const metadata: Metadata = {
+    title: "Produk Baru",
+}
 
-const MENUS:AppBreadcrumbMenu[] = [
+const MENUS: AppBreadcrumbMenu[] = [
     {
         label: "Beranda",
-        url: "/"
+        url: "/",
     },
     {
         label: "Katalog Produk",
-        url: "/products"
+        url: "/products",
     },
     {
-        label: "Produk Baru"
-    }
+        label: "Produk Baru",
+    },
 ]
 
 export default function NewProductPage() {
@@ -28,7 +33,9 @@ export default function NewProductPage() {
             <div className="mx-4 md:mx-0">
                 <AppBreadcrumb menus={MENUS} />
 
-                <h1 className="text-xl md:text-[32px] font-semibold mb-3 md:mb-6 mt-2">Tambah Produk Baru</h1>
+                <h1 className="text-xl md:text-[32px] font-semibold mb-3 md:mb-6 mt-2">
+                    Tambah Produk Baru
+                </h1>
             </div>
 
             <form className="space-y-6">

@@ -27,6 +27,7 @@ import {
 import FilterProductTriggerd from "./filter-product"
 import { useMinimumLoading } from "@/hooks/use-minimum-loading"
 import { Spinner } from "@/components/ui/spinner"
+import { Product } from "@/schemas/product.schema"
 
 export type ColumnVisible = {
     label: string
@@ -34,7 +35,17 @@ export type ColumnVisible = {
     align?: string
 }
 
-const TableProducts = () => {
+interface TableProductsProps {
+    initialProducts?: Product[]
+    initialTotal?: number
+    shouldFetchOnMount?: boolean
+}
+
+const TableProducts = ({
+    initialProducts,
+    initialTotal,
+    shouldFetchOnMount = initialProducts === undefined,
+}: TableProductsProps) => {
     devLog("Render table product")
     const [showSearchInput, setShowSearchInput] = useState(false)
     const {
@@ -46,9 +57,9 @@ const TableProducts = () => {
         loadMore,
         onSearch,
         onFilter,
-    } = useProducts()
+    } = useProducts({ initialProducts, initialTotal })
     const showSpinner = useMinimumLoading(isLoading, 900)
-    const [showSkeleton, setShowSkeleton] = useState(true)
+    const [showSkeleton, setShowSkeleton] = useState(shouldFetchOnMount)
 
     const handleRefresh = async () => {
         setShowSearchInput(false)
@@ -61,6 +72,8 @@ const TableProducts = () => {
     }
 
     useEffect(() => {
+        if (!shouldFetchOnMount) return
+
         const firstLoad = async () => {
             try {
                 await refreshData()
@@ -70,7 +83,7 @@ const TableProducts = () => {
         }
 
         firstLoad()
-    }, [refreshData])
+    }, [refreshData, shouldFetchOnMount])
 
     return (
         <Card className="gap-0 p-0 overflow-visible">

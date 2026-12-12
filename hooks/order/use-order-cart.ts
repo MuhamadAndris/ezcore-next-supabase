@@ -15,7 +15,7 @@ type CartType = {
 
 export function useOrderCart() {
     const [cart, setCart] = useState<CartType[]>([])
-    const [orderDate, setOrderDate] = useState<Date | undefined>(undefined)
+    const [purchasedAt, setPurchasedAt] = useState<Date>(new Date)
     const [saleByUserId, setSaleByUserId] = useState<number>(1) // note: nanti ganti dengan session
     const totalQty = cart.reduce((total, acc) => {
         return total + acc.qty
@@ -35,9 +35,9 @@ export function useOrderCart() {
                 return prev.map((c) =>
                     c.product.id === product.id
                         ? {
-                              ...c,
-                              qty: c.qty + 1,
-                          }
+                            ...c,
+                            qty: c.qty + 1,
+                        }
                         : c
                 )
 
@@ -60,9 +60,9 @@ export function useOrderCart() {
             prev.map((c) =>
                 c.product.id === id
                     ? {
-                          ...c,
-                          qty: c.qty + 1,
-                      }
+                        ...c,
+                        qty: c.qty + 1,
+                    }
                     : c
             )
         )
@@ -74,9 +74,9 @@ export function useOrderCart() {
                 .map((c) =>
                     c.product.id === id && c.qty > 0
                         ? {
-                              ...c,
-                              qty: c.qty - 1,
-                          }
+                            ...c,
+                            qty: c.qty - 1,
+                        }
                         : c
                 )
                 .filter((c) => c.qty > 0)
@@ -88,12 +88,12 @@ export function useOrderCart() {
             prev.map((c) =>
                 c.product.id === id
                     ? {
-                          ...c,
-                          product: {
-                              ...c.product,
-                              normalPrice: newPrice,
-                          },
-                      }
+                        ...c,
+                        product: {
+                            ...c.product,
+                            normalPrice: newPrice,
+                        },
+                    }
                     : c
             )
         )
@@ -116,6 +116,7 @@ export function useOrderCart() {
                 saleByUserId,
                 totalAmount,
                 totalQty,
+                purchasedAt
             })
 
             // 2. Prepare order items
@@ -156,16 +157,16 @@ export function useOrderCart() {
         } finally {
             setIsLoading(false)
         }
-    }, [isLoading, saleByUserId, totalAmount, totalQty, cart, totalItem])
+    }, [isLoading, saleByUserId, totalAmount, totalQty, cart, totalItem, purchasedAt])
 
     return {
         items: cart,
         totalAmount,
         totalItem,
         totalQty,
-        orderDate,
+        orderDate: purchasedAt,
         isLoading,
-        setOrderDate,
+        setOrderDate: setPurchasedAt,
         setSaleByUserId,
         submitOrder: handleSubmitOrder,
         cartActions: {

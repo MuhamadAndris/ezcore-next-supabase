@@ -16,7 +16,7 @@ import {
     IconTrash,
     IconSelectAll,
 } from "@tabler/icons-react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { PopoverContent } from "../../ui/popover"
 import Image from "next/image"
 import { Product } from "@/schemas/product.schema"

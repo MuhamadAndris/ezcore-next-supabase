@@ -1,3 +1,5 @@
+"use client"
+
 import { IconCameraPlus } from "@tabler/icons-react";
 import { FieldGroup, FieldLegend, FieldSet } from "../ui/field";
 import Image from "next/image";

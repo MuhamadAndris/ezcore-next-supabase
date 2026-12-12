@@ -16,10 +16,6 @@ const nextConfig: NextConfig = {
             },
             {
                 protocol: "https",
-                hostname: "https://dynamic.zacdn.com",
-            },
-            {
-                protocol: "https",
                 hostname: "s1.lojelcdn.com",
             },
         ],

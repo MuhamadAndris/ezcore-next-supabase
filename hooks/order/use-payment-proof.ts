@@ -2,32 +2,34 @@ import { toast } from "@/components/ui/toast"
 import { createClient } from "@/lib/client"
 import { devError, generateFileName } from "@/lib/utils"
 import { Order } from "@/schemas/order.schema"
-import { useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 
 const supabase = createClient()
 export default function usePaymentProof() {
     const [isLoading, setIsLoading] = useState(false)
     const isSubmitting = useRef(false)
 
-    const getUrl = async (fileName: string | null) => {
-        if (!fileName) return null
+    const getUrl = useCallback(
+        async (fileName: string | null) => {
+            if (!fileName) return null
 
-        try {
-            const { data, error } = await supabase.storage
-                .from("paymentProofs")
-                .createSignedUrl(fileName, 60 * 10)
+            try {
+                const { data, error } = await supabase.storage
+                    .from("paymentProofs")
+                    .createSignedUrl(fileName, 60 * 10)
 
-            if (error) throw error
-            return data.signedUrl
-        } catch (err) {
-            devError(err)
-            toast.add({
-                type: "error",
-                description: "Gagal memuat Foto nota!",
-            })
-            return null
-        }
-    }
+                if (error) throw error
+                return data.signedUrl
+            } catch (err) {
+                devError(err)
+                toast.add({
+                    type: "error",
+                    description: "Gagal memuat Foto nota!",
+                })
+                return null
+            }
+        }, []
+    )
 
     const handleSubmit = async (file: File | null, orderId: Order["id"]) => {
         if (!file || !orderId || isSubmitting.current) return false

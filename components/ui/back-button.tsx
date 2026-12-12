@@ -1,3 +1,5 @@
+"use client"
+
 import { IconChevronLeft } from "@tabler/icons-react"
 import { Button } from "./button"
 import { useRouter } from "next/navigation"

@@ -42,11 +42,14 @@ export const orderSchema = orderBaseSchema
         ),
     })
 
-export const insertOrderSchema = orderBaseSchema.pick({
-    saleByUserId: true,
-    totalQty: true,
-    totalAmount: true,
-})
+export const insertOrderSchema = z.object({
+    purchasedAt: z.date()
+}).extend(
+    orderBaseSchema.pick({
+        saleByUserId: true,
+        totalQty: true,
+        totalAmount: true,
+    }).shape)
 
 export const insertOrderItemSchema = orderBaseItem.omit({
     id: true,

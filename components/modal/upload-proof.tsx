@@ -33,9 +33,14 @@ export default function UploadProof({
         const getUrl = () => {
             const path = URL.createObjectURL(file)
             setUrl(path)
+            return path
         }
 
-        getUrl()
+        const path = getUrl()
+
+        return () => {
+            URL.revokeObjectURL(path)
+        }
     }, [file, setUrl])
 
     return (

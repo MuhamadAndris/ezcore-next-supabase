@@ -11,12 +11,19 @@ const productKeys = Object.keys(productSchema.shape) as (keyof Product)[]
 const isSameProduct = (a: Product, b: Product) =>
     productKeys.every((key) => a[key] === b[key])
 
-export default function useProducts() {
+type UseProductsOptions = {
+    initialProducts?: Product[]
+    initialTotal?: number
+}
+
+export default function useProducts(options: UseProductsOptions = {}) {
     const [openDetail, setOpenDetail] = useState(false)
     const currentpage = useRef(1)
-    const [total, setTotal] = useState(0)
+    const [total, setTotal] = useState(options.initialTotal ?? 0)
     const [filter, setFilter] = useState<ProductFilter>({})
-    const [products, setProducts] = useState<Product[]>([])
+    const [products, setProducts] = useState<Product[]>(
+        options.initialProducts ?? []
+    )
     const [keyword, setKeyword] = useState("")
     const [isLoading, setIsLoading] = useState(false)
     const [selectedProduct, setSelectedProduct] = useState<Product>({

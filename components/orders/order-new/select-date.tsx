@@ -26,16 +26,16 @@ import dynamic from "next/dynamic"
 
 interface SelectDateProps {
     defaultDate?: Date
-    onSelect?: (date: Date | undefined) => void
+    onSelect?: (date: Date) => void
 }
+
+const Calendar = dynamic(() =>
+    import("@/components/ui/calendar").then((mod) => mod.Calendar)
+)
 
 const SelectDate = memo(
     ({ defaultDate = new Date(), onSelect }: SelectDateProps) => {
         devLog("render select date")
-
-        const Calendar = dynamic(() =>
-            import("@/components/ui/calendar").then((mod) => mod.Calendar)
-        )
 
         const [open, setOpen] = useState(false)
         const [date, setDate] = useState<Date>(defaultDate)
@@ -46,7 +46,7 @@ const SelectDate = memo(
         const handleSave = () => {
             setOpen(false)
             setSelected(date)
-            onSelect?.(selected)
+            onSelect?.(date)
         }
 
         const dateDesc = () => {

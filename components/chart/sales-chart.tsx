@@ -1,3 +1,5 @@
+"use client"
+
 import { BarChart, CartesianGrid, XAxis, Bar } from "recharts"
 import {
     Card,
@@ -94,12 +96,12 @@ export default function SalesChart() {
                         />
                         <Bar
                             dataKey="2026"
-                            fill="var(--color-2025)"
+                            fill="var(--color-2026)"
                             radius={4}
                         />
                         <Bar
                             dataKey="2025"
-                            fill="var(--color-2026)"
+                            fill="var(--color-2025)"
                             radius={4}
                         />
                         <ChartTooltip content={<ChartTooltipContent />} />

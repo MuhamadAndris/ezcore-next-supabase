@@ -1,3 +1,5 @@
+"use client"
+
 import { PieChart, Pie, Label } from "recharts"
 import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
 import {

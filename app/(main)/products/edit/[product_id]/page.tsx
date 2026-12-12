@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import FormBaseProduct from "@/components/products/form-base-product"
 import FormImageProduct from "@/components/products/form-image-product"
 import FormPriceProduct from "@/components/products/form-price-product"
@@ -8,6 +9,10 @@ import { FieldGroup } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { devLog } from "@/lib/utils"
+
+export const metadata: Metadata = {
+    title: "Ubah Produk",
+}
 
 const MENUS: AppBreadcrumbMenu[] = [
     {

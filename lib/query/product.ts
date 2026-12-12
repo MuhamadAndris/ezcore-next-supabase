@@ -1,15 +1,17 @@
 import { ProductFilter, productSchema } from "@/schemas/product.schema"
 import { createClient } from "../client"
 import { devError, devLog } from "../utils"
-
-const supabase = createClient()
+import type { SupabaseClient } from "@supabase/supabase-js"
 
 export default async function getProductsQuery(
     from: number = 0,
     to: number = 14,
     filter: ProductFilter = {},
-    keywords: string = ""
+    keywords: string = "",
+    supabaseClient?: SupabaseClient
 ) {
+    const supabase = supabaseClient ?? createClient()
+
     try {
         let query = supabase
             .from("products")

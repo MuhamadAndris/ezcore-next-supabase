@@ -13,7 +13,7 @@ import useSearchProductDialog from "@/hooks/product/use-search-product-dialog"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Product } from "@/schemas/product.schema"
 import { IconShoppingCartPlus } from "@tabler/icons-react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 interface SearchProductDialogProps {
     open: boolean

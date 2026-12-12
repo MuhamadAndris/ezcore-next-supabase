@@ -1,5 +1,4 @@
-"use client"
-
+import type { Metadata } from "next"
 import {
     Card,
     CardAction,
@@ -31,18 +30,14 @@ import {
     ItemTitle,
 } from "@/components/ui/item"
 import LinkButton from "@/components/ui/link-button"
-import dynamic from "next/dynamic"
+import {
+    LazySalesCategoryChart,
+    LazySalesChart,
+} from "@/components/chart/lazy-charts"
 
-const SalesChart = dynamic(() => import("@/components/chart/sales-chart"), {
-    loading: () => <p>Memuat chart...</p>,
-})
-
-const SalesCategoryChart = dynamic(
-    () => import("@/components/chart/sales-category-chart"),
-    {
-        loading: () => <p>Memuat chart...</p>,
-    }
-)
+export const metadata: Metadata = {
+    title: "Dashboard",
+}
 
 export default function OrderDashbordPage() {
     return (
@@ -164,11 +159,11 @@ export default function OrderDashbordPage() {
             {/* Chart */}
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(400px,1fr)_1fr] gap-4">
                 {/* Sales Yearly */}
-                <SalesChart />
+                <LazySalesChart />
 
                 <div className="grid gap-4 md:grid-cols-2">
                     {/* Sales per category */}
-                    <SalesCategoryChart />
+                    <LazySalesCategoryChart />
 
                     {/* Top 5 Sales */}
                     <Card>

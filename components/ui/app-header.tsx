@@ -1,3 +1,5 @@
+"use client"
+
 import { IconDotsVertical, ReactNode } from "@tabler/icons-react"
 import BackButton from "./back-button"
 import { cn } from "@/lib/utils"

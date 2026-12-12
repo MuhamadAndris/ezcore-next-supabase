@@ -1,3 +1,5 @@
+"use client"
+
 import {
     Field,
     FieldContent,
@@ -37,17 +39,18 @@ type User = {
 interface SelectUserProps {
     storeId: number
     defaultUser?: User
+    initialUsers?: User[]
     onSelect?: (user: User) => void
 }
 
 const SelectSaler = memo(
-    ({ storeId, onSelect, defaultUser }: SelectUserProps) => {
+    ({ storeId, onSelect, defaultUser, initialUsers = [] }: SelectUserProps) => {
         const { getUserByStore } = useUser()
         const isMobile = useIsMobile()
 
-        const [users, setUsers] = useState<User[]>([])
+        const [users, setUsers] = useState<User[]>(initialUsers)
         const [selectedId, setSelectedId] = useState<string>(
-            String(defaultUser?.id) ?? ""
+            defaultUser?.id !== undefined ? String(defaultUser.id) : ""
         )
 
         const [userSelected, setUserSelected] = useState<User | undefined>()
@@ -57,7 +60,7 @@ const SelectSaler = memo(
 
         const fetchedRef = useRef(false)
         const handleFetch = async () => {
-            if (fetchedRef.current || loading) return
+            if (users.length > 0 || fetchedRef.current || loading) return
 
             try {
                 setLoading(true)

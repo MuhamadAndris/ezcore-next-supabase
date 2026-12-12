@@ -1,6 +1,6 @@
 import { Card, CardHeader } from "@/components/ui/card"
 import { Order } from "@/schemas/order.schema"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import {
     Item,
     ItemMedia,

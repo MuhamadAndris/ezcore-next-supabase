@@ -6,7 +6,7 @@ import {
     insertOrderSchema,
 } from "@/schemas/order.schema"
 import { Product } from "@/schemas/product.schema"
-import { useCallback, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 
 type CartType = {
     product: Product
@@ -159,6 +159,18 @@ export function useOrderCart() {
         }
     }, [isLoading, saleByUserId, totalAmount, totalQty, cart, totalItem, purchasedAt])
 
+    const cartActions = useMemo(
+        () => {
+            return {
+                addItem: handleAddItem,
+                deleteItem: handleDeleteItem,
+                addQty: handleAddQty,
+                reduceQty: handleReduceQty,
+                editPrice: handleEditPrice,
+            }
+        }, [handleAddItem, handleDeleteItem, handleAddQty, handleReduceQty, handleEditPrice]
+    )
+
     return {
         items: cart,
         totalAmount,
@@ -169,12 +181,6 @@ export function useOrderCart() {
         setOrderDate: setPurchasedAt,
         setSaleByUserId,
         submitOrder: handleSubmitOrder,
-        cartActions: {
-            addItem: handleAddItem,
-            deleteItem: handleDeleteItem,
-            addQty: handleAddQty,
-            reduceQty: handleReduceQty,
-            editPrice: handleEditPrice,
-        },
+        cartActions,
     }
 }

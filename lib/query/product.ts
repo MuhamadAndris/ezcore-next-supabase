@@ -59,7 +59,6 @@ export default async function getProductsQuery(
             count: count ?? 0,
         }
     } catch (err) {
-        devLog("Gagal cari produk")
         devError(err)
         throw err
     }

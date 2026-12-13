@@ -40,7 +40,7 @@ interface SelectUserProps {
     storeId: number
     defaultUser?: User
     initialUsers?: User[]
-    onSelect?: (user: User) => void
+    onSelect?: (userId: number) => void
 }
 
 const SelectSaler = memo(
@@ -86,7 +86,7 @@ const SelectSaler = memo(
             if (!newUserSelected) return
 
             setUserSelected(newUserSelected)
-            onSelect?.(newUserSelected)
+            onSelect?.(newUserSelected.id)
         }
 
         return (

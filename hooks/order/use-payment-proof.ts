@@ -78,7 +78,7 @@ export default function usePaymentProof() {
                 .from("paymentProofs")
                 .remove([fileName])
 
-            if (errorRemove) devError(err)
+            if (errorRemove) devError(errorRemove)
 
             toast.update(toastId, {
                 type: "error",

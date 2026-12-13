@@ -6,7 +6,7 @@ import {
     ItemDescription,
     ItemActions,
 } from "@/components/ui/item"
-import { cn, devLog, generateInitial } from "@/lib/utils"
+import { cn, generateInitial } from "@/lib/utils"
 import { formatNumber } from "@/lib/format"
 import { Product } from "@/schemas/product.schema"
 import { memo } from "react"
@@ -16,8 +16,6 @@ type ProductItemProps = React.ComponentProps<typeof Item> & {
 }
 const ProductItem = memo(
     ({ children, product, className, ...props }: ProductItemProps) => {
-        devLog("r cart product item")
-
         const desc = [product.name, product.color, product.size]
             .filter(Boolean)
             .join(" ")

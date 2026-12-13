@@ -7,7 +7,6 @@ import {
     ItemMedia,
     ItemTitle,
 } from "../../ui/item"
-import { devLog } from "@/lib/utils"
 import { formatNumber } from "@/lib/format"
 import { Popover, PopoverTrigger } from "../../ui/popover"
 import {
@@ -28,7 +27,6 @@ interface TableRowProps {
 }
 
 const TableRow = memo(({ product }: TableRowProps) => {
-    devLog("render table row")
     const [selected, setSelected] = useState<number | null>(null)
     const productDesc = [
         product.brand,

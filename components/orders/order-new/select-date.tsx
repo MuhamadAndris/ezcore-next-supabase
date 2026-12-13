@@ -8,7 +8,6 @@ import {
     DrawerTitle,
 } from "@/components/ui/drawer"
 
-import { devLog } from "@/lib/utils"
 import { formatDate } from "@/lib/format"
 import { memo, useState } from "react"
 import {
@@ -35,8 +34,6 @@ const Calendar = dynamic(() =>
 
 const SelectDate = memo(
     ({ defaultDate = new Date(), onSelect }: SelectDateProps) => {
-        devLog("render select date")
-
         const [open, setOpen] = useState(false)
         const [date, setDate] = useState<Date>(defaultDate)
         const [selected, setSelected] = useState<Date>(defaultDate)

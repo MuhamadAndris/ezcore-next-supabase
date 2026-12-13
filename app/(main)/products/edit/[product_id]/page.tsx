@@ -8,7 +8,6 @@ import AppBreadcrumb, {
 import { FieldGroup } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { devLog } from "@/lib/utils"
 
 export const metadata: Metadata = {
     title: "Ubah Produk",
@@ -34,7 +33,6 @@ export default async function ProductUpdatePage({
     params: Promise<{ product_id: string }>
 }) {
     const { product_id } = await params
-    devLog(product_id)
 
     return (
         <div className="max-w-200 mx-auto my-4 md:my-8">
@@ -42,7 +40,7 @@ export default async function ProductUpdatePage({
                 <AppBreadcrumb menus={MENUS} />
 
                 <h1 className="text-xl md:text-[32px] font-semibold mb-3 md:mb-6 mt-2">
-                    Ubah Produk
+                    Ubah Produk produk id: {product_id}
                 </h1>
             </div>
 

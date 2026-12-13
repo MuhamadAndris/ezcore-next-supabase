@@ -9,7 +9,7 @@ import {
     ItemDescription,
     ItemTitle,
 } from "@/components/ui/item"
-import { cn, devLog } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import { formatNumber } from "@/lib/format"
 import { useOrderCart } from "@/hooks/order/use-order-cart"
 import { useState } from "react"
@@ -35,7 +35,6 @@ export default function OrderNewClient({
     defaultUser,
     initialUsers,
 }: OrderNewClientProps) {
-    devLog("r casier page")
 
     // cart
     const {
@@ -94,7 +93,7 @@ export default function OrderNewClient({
                                 storeId={storeId}
                                 defaultUser={defaultUser}
                                 initialUsers={initialUsers}
-                                onSelect={(user) => setSaleByUserId(user.id)}
+                                onSelect={setSaleByUserId}
                             />
                         </div>
                         {/* selected item - desktop */}

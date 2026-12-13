@@ -17,7 +17,7 @@ import { Item, ItemContent, ItemTitle } from "../../ui/item"
 import ItemSkeleton from "../../skeleton/item"
 import { Skeleton } from "@/components/ui/skeleton"
 import { SearchButton, SearchInput } from "@/components/ui/search"
-import { cn, devLog } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import { IconPlus, IconRefresh } from "@tabler/icons-react"
 import {
     Tooltip,
@@ -46,7 +46,6 @@ const TableProducts = ({
     initialTotal,
     shouldFetchOnMount = initialProducts === undefined,
 }: TableProductsProps) => {
-    devLog("Render table product")
     const [showSearchInput, setShowSearchInput] = useState(false)
     const {
         total,

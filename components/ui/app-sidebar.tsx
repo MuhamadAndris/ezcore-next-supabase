@@ -11,6 +11,7 @@ import {
     useSidebar,
 } from "@/components/ui/sidebar"
 import {
+    IconBackpack,
     IconBriefcase,
     IconBriefcaseFilled,
     IconCategory,
@@ -42,6 +43,13 @@ export const items = [
         url: "/products",
         icon: IconBriefcase,
         iconFilled: IconBriefcaseFilled,
+    },
+    {
+        title: "Stok",
+        label: "Halaman Stok produk",
+        url: "/stock",
+        icon: IconBackpack,
+        iconFilled: IconBackpack,
     },
 ]
 

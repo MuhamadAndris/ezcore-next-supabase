@@ -81,7 +81,7 @@ export default function InventoryNew() {
                                 key={a.value}
                                 onClick={() => setAction(a.value)}
                                 variant={
-                                    a.value === action ? "default" : "secondary"
+                                    a.value === action ? "default" : "outline"
                                 }
                             >
                                 {a.label}

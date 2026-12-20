@@ -84,12 +84,14 @@ const TransactionHeader = ({ children }: { children: ReactNode }) => {
 const TransactionContent = ({
     children,
     footer,
+    className,
 }: {
     children: ReactNode
     footer?: ReactNode
+    className?: ReactNode
 }) => {
     return (
-        <div className="w-full min-h-0 md:w-90 lg:w-120">
+        <div className={cn("w-full min-h-0 md:w-90 lg:w-120", className)}>
             <div className="h-full min-h-0 flex flex-col md:bg-popover border-border border-l">
                 <div className="flex-1 min-h-0 overflow-y-auto py-2 px-4 space-y-5">
                     {children}

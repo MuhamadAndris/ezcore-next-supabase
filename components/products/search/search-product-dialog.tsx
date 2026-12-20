@@ -65,7 +65,7 @@ export default function SearchProductDialog({
             className={cn(
                 "flex justify-center items-start",
                 "z-40 fixed md:absolute top-0 right-0",
-                "bg-black/10 md:bg-transparent backdrop-blur-sm",
+                "bg-black/10 md:bg-popover backdrop-blur-sm",
                 "h-dvh w-full",
 
                 "pt-20 md:pt-15 pb-30 md:pb-5 px-10 md:px-1",
@@ -120,7 +120,7 @@ export default function SearchProductDialog({
                     >
                         {products.map((p) => (
                             <CommandItem
-                                className="gap-0"
+                                className="dark:bg-transparent dark:border-0 data-selected:bg-muted/80! dark:data-selected:data-selected:bg-muted! data-selected:ring data-selected:ring-border p-0"
                                 key={p.id}
                                 value={String(p.id)}
                                 onSelect={handleSelect}

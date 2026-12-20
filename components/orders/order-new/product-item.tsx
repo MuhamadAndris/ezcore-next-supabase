@@ -23,7 +23,7 @@ const ProductItem = memo(
         const initial = generateInitial(product.name)
 
         return (
-            <Item {...props} className={cn("p-0 gap-1", className)}>
+            <Item {...props} className={cn("gap-0", className)}>
                 <ItemMedia variant="image" className="mr-2">
                     <span className="p-2 w-full aspect-square text-center bg-gray-200/20 dark:bg-muted border rounded-sm border-border">
                         {initial}

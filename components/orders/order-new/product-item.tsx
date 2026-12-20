@@ -32,7 +32,7 @@ const ProductItem = memo(
                 <ItemContent>
                     <ItemTitle className="text-sm">{desc}</ItemTitle>
                     <ItemDescription className="text-xs">
-                        {product.sku}
+                        SKU: {product.sku}
                     </ItemDescription>
                 </ItemContent>
                 {!children && (

@@ -1,6 +1,5 @@
 "use client"
 
-import { Header } from "@/components/orders/order-new/header"
 import { Button } from "@/components/ui/button"
 import {
     Item,
@@ -11,129 +10,155 @@ import {
 } from "@/components/ui/item"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/lib/format"
-import { useOrderCart } from "@/hooks/order/use-order-cart"
-import { useState } from "react"
-import { Items } from "@/components/orders/order-new/items"
 import SelectDate from "@/components/orders/order-new/select-date"
-import { useIsMobile } from "@/hooks/use-mobile"
-import SelectUser from "@/components/orders/order-new/select-saler"
-import dynamic from "next/dynamic"
+import SelectUser from "@/components/orders/order-new/select-user"
 import { StoreUser } from "@/lib/query/user"
-
-const SearchProductDialog = dynamic(
-    () => import("@/components/products/search/search-product-dialog")
-)
+import PickToNumber from "@/components/inventory/inventory-new/pick-to-number"
+import {
+    Transaction,
+    TransactionHeader,
+    TransactionContent,
+    TransactionFooter,
+} from "@/components/template/transaction"
+import AppHeader from "@/components/ui/app-header"
+import { IconPlus } from "@tabler/icons-react"
+import CartItem from "./cart-item"
+import useOrder from "@/hooks/order/use-order"
 
 interface OrderNewClientProps {
     storeId: number
-    defaultUser: StoreUser
     initialUsers?: StoreUser[]
 }
 
 export default function OrderNewClient({
     storeId,
-    defaultUser,
     initialUsers,
 }: OrderNewClientProps) {
-
     // cart
     const {
         items,
+        itemAction,
+        totalItem,
         totalAmount,
         totalQty,
-        totalItem,
-        cartActions,
-        orderDate,
         isLoading,
-        setOrderDate,
-        setSaleByUserId,
-        submitOrder,
-    } = useOrderCart()
+        isDisabled,
 
-    // dialog
-    const [open, setOpen] = useState(false)
+        open,
+        handleSubmit,
 
-    const isMobile = useIsMobile()
+        saler,
+        setSaler,
+        purchasedAt,
+        setPurchasedAt,
+        fileNo,
+        setFileNo,
+        file,
+        setFile,
+    } = useOrder()
 
     return (
-        <div className="flex-1 max-h-dvh w-full grid grid-rows-[1fr_auto] md:grid-rows-1 md:grid-cols-[1fr_auto]">
-            <div
-                className={cn(
-                    "relative",
-                    open ? "overflow-y-hidden" : "overflow-y-auto "
-                )}
-            >
-                {/* Header */}
-                <Header onSearch={setOpen} />
+        <Transaction>
+            <TransactionHeader>
+                <AppHeader title="Penjualan" />
+            </TransactionHeader>
+            <TransactionContent>
+                {/* Information basic */}
+                <div>
+                    <p className="text-muted-foreground mb-2">Infomasi Dasar</p>
+                    <div className="space-y-2">
+                        {/* date */}
+                        <SelectDate
+                            label="Tanggal terjual"
+                            value={purchasedAt}
+                            onValueChange={setPurchasedAt}
+                        />
 
-                {/* item */}
-                {isMobile && <Items items={items} cartActions={cartActions} />}
-
-                {/* Search dialog */}
-                <SearchProductDialog
-                    open={!isMobile ? true : open}
-                    onOpenChange={setOpen}
-                    onSelect={cartActions.addItem}
-                />
-            </div>
-
-            {/* info */}
-            <div className="w-full md:w-90 z-50">
-                <div className="h-full flex flex-col bg-popover border-border border-l">
-                    <div className="flex-1 min-h-0 overflow-y-auto">
-                        <div className="flex md:flex-col gap-3 pt-4 px-3 border-t">
-                            {/* Date */}
-                            <SelectDate
-                                defaultDate={orderDate}
-                                onSelect={setOrderDate}
+                        <div>
+                            <PickToNumber
+                                label="Nota"
+                                variant="default"
+                                img={file}
+                                to={fileNo}
+                                onToChage={setFileNo}
+                                onImgChange={setFile}
+                                className={cn(
+                                    !fileNo && "border-destructive/40"
+                                )}
                             />
-
-                            {/* Saler */}
-                            <SelectUser
-                                storeId={storeId}
-                                defaultUser={defaultUser}
-                                initialUsers={initialUsers}
-                                onSelect={setSaleByUserId}
-                            />
+                            {!fileNo && (
+                                <p className="text-xs text-destructive">
+                                    harap masukan no NOTA *
+                                </p>
+                            )}
                         </div>
-                        {/* selected item - desktop */}
-                        {!isMobile && (
-                            <div className="min-h-0 overflow-y-auto flex-1">
-                                <Items
-                                    className="bg-muted/30 border-border/50"
-                                    items={items}
-                                    cartActions={cartActions}
-                                />
-                            </div>
-                        )}
+
+                        {/* reciver */}
+                        <SelectUser
+                            value={saler}
+                            initialUsers={initialUsers}
+                            onValueChange={setSaler}
+                            storeId={storeId}
+                            label="Penjual/SA"
+                        />
+                    </div>
+                </div>
+
+                {/* Items */}
+                <div>
+                    <div className="flex justify-between items-center mb-2">
+                        <p className="text-muted-foreground">Item</p>
+                        <Button className="cursor-pointer" onClick={open}>
+                            <IconPlus />
+                        </Button>
                     </div>
 
-                    {/* bar total */}
-                    <Item>
-                        <ItemContent className="gap-0">
-                            <ItemDescription>
-                                {totalItem} item · {totalQty} pcs
-                            </ItemDescription>
-                            <ItemTitle>
-                                Rp
-                                <span className="font-semibold text-2xl">
-                                    {formatNumber(totalAmount)}
-                                </span>
-                            </ItemTitle>
-                        </ItemContent>
-                        <ItemActions>
-                            <Button
-                                size="lg"
-                                className="px-5"
-                                disabled={isLoading || totalItem < 1}
-                                onClick={submitOrder}
-                            >
-                                {isLoading ? "Menyimpan..." : "Place Order"}
-                            </Button>
-                        </ItemActions>
-                    </Item>
+                    <div className="space-y-2 p-0">
+                        {items.length > 0 ? (
+                            items.map((item) => (
+                                <CartItem
+                                    action="delivery"
+                                    stockBefore={0}
+                                    stockAfter={1}
+                                    className="dark:bg-muted/30 dark:border-border/50"
+                                    cartActions={itemAction}
+                                    key={item.product.id}
+                                    item={item}
+                                />
+                            ))
+                        ) : (
+                            <p className="m-5 text-muted-foreground text-xs text-center border border-border/80 rounded-lg p-5 bg-muted/20">
+                                Belum ada item. Cari dan ketuk produk di daftar
+                                untuk menambahkan.
+                            </p>
+                        )}
+                    </div>
                 </div>
-            </div>
-        </div>
+            </TransactionContent>
+            <TransactionFooter>
+                <Item>
+                    <ItemContent className="gap-0">
+                        <ItemDescription>
+                            {totalItem} item · {totalQty} pcs
+                        </ItemDescription>
+                        <ItemTitle>
+                            Rp
+                            <span className="font-semibold text-2xl">
+                                {formatNumber(totalAmount)}
+                            </span>
+                        </ItemTitle>
+                    </ItemContent>
+                    <ItemActions className="flex-nowrap">
+                        <Button
+                            size="lg"
+                            disabled={isDisabled}
+                            onClick={handleSubmit}
+                        >
+                            {isLoading ? "Menyimpan..." : "Simpan Penjualan"}
+                        </Button>
+                    </ItemActions>
+                </Item>
+            </TransactionFooter>
+        </Transaction>
     )
 }

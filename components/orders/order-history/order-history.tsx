@@ -25,7 +25,7 @@ export default function OrderHistory({
     }, [fetchOrder, reloadRevision, shouldFetchOnMount])
 
     return (
-        <div className="">
+        <div>
             {Object.entries(orders).map(([date, items]) => (
                 <OrderDateGroup
                     key={date}

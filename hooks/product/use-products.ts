@@ -128,7 +128,6 @@ export default function useProducts(options: UseProductsOptions = {}) {
 
     const onSearch = useCallback(
         (kw: string) => {
-            if (kw.trim() === "") return
             setKeyword(kw)
             fetchProduct(filter, kw)
         },

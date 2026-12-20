@@ -14,7 +14,7 @@ export default function useSearchProductDialog() {
 
         const timeout = setTimeout(() => {
             onSearch(search)
-        }, 800)
+        }, 500)
 
         return () => clearTimeout(timeout)
     }, [keyword, onSearch])

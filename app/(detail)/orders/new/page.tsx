@@ -9,10 +9,6 @@ export const metadata: Metadata = {
 }
 
 const DEFAULT_STORE_ID = 1
-const DEFAULT_USER: StoreUser = {
-    id: 1,
-    name: "Muhamad Andris",
-}
 
 export default async function CasierPage() {
     let initialUsers: StoreUser[] = []
@@ -27,7 +23,6 @@ export default async function CasierPage() {
     return (
         <OrderNewClient
             storeId={DEFAULT_STORE_ID}
-            defaultUser={DEFAULT_USER}
             initialUsers={initialUsers}
         />
     )

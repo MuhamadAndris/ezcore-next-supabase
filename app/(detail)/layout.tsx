@@ -1,6 +1,7 @@
 import { ReactNode } from "react"
 import { MessageProvider } from "@/contexts/message-context"
 import { ModalProvider } from "@/contexts/modal-context"
+import { TransactionProvider } from "@/contexts/transaction-context"
 
 export default function layoutDetailPage({
     children,
@@ -9,7 +10,9 @@ export default function layoutDetailPage({
 }) {
     return (
         <ModalProvider>
-            <MessageProvider>{children}</MessageProvider>
+            <TransactionProvider>
+                <MessageProvider>{children}</MessageProvider>
+            </TransactionProvider>
         </ModalProvider>
     )
 }

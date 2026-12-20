@@ -212,19 +212,18 @@ const SelectUser = memo(
                             )}
                         </div>
 
-                        <DrawerFooter>
+                        <DrawerFooter className="flex-row justify-end">
+                            <DrawerClose
+                                render={
+                                    <Button variant="outline">Batal</Button>
+                                }
+                            />
                             <Button
                                 onClick={handleSave}
                                 disabled={loading || users.length < 1}
                             >
                                 Simpan
                             </Button>
-
-                            <DrawerClose
-                                render={
-                                    <Button variant="outline">Batal</Button>
-                                }
-                            />
                         </DrawerFooter>
                     </DrawerContent>
                 </Drawer>

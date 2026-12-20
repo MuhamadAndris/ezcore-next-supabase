@@ -66,6 +66,35 @@ const PickToNumber = memo(
         const uploadRef = useRef<HTMLInputElement | null>(null)
         const [imagePath, setImagePath] = useState<string | null>(null)
         const [file, setFile] = useState<File | undefined>(img)
+        const [keyboardInset, setKeyboardInset] = useState(0)
+
+        useEffect(() => {
+            if (!isMobile) {
+                setKeyboardInset(0)
+                return
+            }
+
+            const viewport = window.visualViewport
+            const updateKeyboardInset = () => {
+                const visibleHeight = viewport?.height ?? window.innerHeight
+                const offsetTop = viewport?.offsetTop ?? 0
+
+                setKeyboardInset(
+                    Math.max(0, window.innerHeight - visibleHeight - offsetTop)
+                )
+            }
+
+            updateKeyboardInset()
+            viewport?.addEventListener("resize", updateKeyboardInset)
+            viewport?.addEventListener("scroll", updateKeyboardInset)
+            window.addEventListener("resize", updateKeyboardInset)
+
+            return () => {
+                viewport?.removeEventListener("resize", updateKeyboardInset)
+                viewport?.removeEventListener("scroll", updateKeyboardInset)
+                window.removeEventListener("resize", updateKeyboardInset)
+            }
+        }, [isMobile])
 
         const hanldeChange = async (e: ChangeEvent<HTMLInputElement>) => {
             const file = e.target.files?.[0]
@@ -169,7 +198,13 @@ const PickToNumber = memo(
                     showSwipeHandle={isMobile}
                     swipeDirection={isMobile ? "down" : "right"}
                 >
-                    <DrawerContent>
+                    <DrawerContent
+                        style={
+                            isMobile
+                                ? { bottom: `${keyboardInset}px` }
+                                : undefined
+                        }
+                    >
                         <DrawerHeader>{label ?? "Surat Jalan"}</DrawerHeader>
                         <FieldGroup className="p-5">
                             <Field>

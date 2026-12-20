@@ -19,25 +19,9 @@ export default function useSearchProductDialog() {
         return () => clearTimeout(timeout)
     }, [keyword, onSearch])
 
-    // Selected product
-    const [selected, setSelected] = useState<string | undefined>()
-
-    useEffect(() => {
-        const select = () => {
-            setSelected(
-                products.length > 0 ? String(products[0].id) : undefined
-            )
-        }
-
-        select()
-    }, [products])
-
     return {
         products,
         isLoading,
-
-        selected,
-        setSelected,
 
         keyword,
         setKeyword,

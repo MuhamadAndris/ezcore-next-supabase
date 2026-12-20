@@ -122,11 +122,11 @@ const SelectDate = memo(({ value, onValueChange, label }: SelectDateProps) => {
                             }}
                         />
                     </div>
-                    <DrawerFooter>
-                        <Button onClick={handleSave}>Simpan</Button>
+                    <DrawerFooter className="flex-row justify-end">
                         <DrawerClose
                             render={<Button variant="outline">Batal</Button>}
                         />
+                        <Button onClick={handleSave}>Simpan</Button>
                     </DrawerFooter>
                 </DrawerContent>
             </Drawer>

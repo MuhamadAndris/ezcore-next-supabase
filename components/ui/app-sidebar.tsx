@@ -16,8 +16,6 @@ import {
     IconBriefcaseFilled,
     IconCategory,
     IconCategoryFilled,
-    IconPackageExport,
-    IconPackageImport,
     IconShoppingCart,
     IconShoppingCartFilled,
 } from "@tabler/icons-react"
@@ -49,23 +47,9 @@ export const items = [
     {
         title: "Stok",
         label: "Halaman Stok produk",
-        url: "/stock",
+        url: "/inventory",
         icon: IconBackpack,
         iconFilled: IconBackpack,
-    },
-    {
-        title: "Datang Barang",
-        label: "Halaman datang barang",
-        url: "/incoming",
-        icon: IconPackageImport,
-        iconFilled: IconPackageImport,
-    },
-    {
-        title: "Return",
-        label: "Halaman return",
-        url: "/return",
-        icon: IconPackageExport,
-        iconFilled: IconPackageExport,
     },
 ]
 

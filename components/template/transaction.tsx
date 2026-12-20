@@ -2,7 +2,7 @@ import { useTransaction } from "@/contexts/transaction-context"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
 import dynamic from "next/dynamic"
-import { ReactNode } from "react"
+import { ReactNode, useEffect, useRef } from "react"
 import React from "react"
 
 const SearchProductDialog = dynamic(
@@ -45,7 +45,19 @@ const Transaction = ({ children }: { children: ReactNode }) => {
 
 const TransactionHeader = ({ children }: { children: ReactNode }) => {
     const isMobile = useIsMobile()
-    const { isOpen, setIsOpen, itemAction } = useTransaction()
+    const { isOpen, setIsOpen, itemAction, focusSearchRequest } =
+        useTransaction()
+    const searchInputRef = useRef<HTMLInputElement | null>(null)
+
+    useEffect(() => {
+        if (focusSearchRequest === 0) return
+
+        const frame = window.requestAnimationFrame(() => {
+            searchInputRef.current?.focus()
+        })
+
+        return () => window.cancelAnimationFrame(frame)
+    }, [focusSearchRequest])
 
     return (
         <div
@@ -63,6 +75,7 @@ const TransactionHeader = ({ children }: { children: ReactNode }) => {
                 open={isMobile ? isOpen : true}
                 onOpenChange={setIsOpen}
                 onSelect={itemAction.addItem}
+                inputRef={searchInputRef}
             />
         </div>
     )

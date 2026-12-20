@@ -29,7 +29,7 @@ export default function AppHeader({
     return (
         <nav
             className={cn(
-                "bg-popover py-2 px-4 flex flex-col gap-2 sticky top-0 z-50 border-b",
+                "bg-popover py-2 px-4 flex flex-col gap-2 sticky top-0 md:z-50 border-b",
                 className
             )}
         >

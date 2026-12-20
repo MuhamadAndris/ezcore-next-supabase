@@ -32,7 +32,7 @@ export default function SearchProductDialog({
     inputRef,
     className,
 }: SearchProductDialogProps) {
-    const { products, isLoading, selected, setSelected, keyword, setKeyword } =
+    const { products, isLoading, keyword, setKeyword } =
         useSearchProductDialog()
     const { showMessage } = useMessage()
 
@@ -58,6 +58,8 @@ export default function SearchProductDialog({
 
     if (!open) return null
 
+    const productListKey = products.map((product) => product.id).join(":")
+
     return (
         <div
             className={cn(
@@ -72,9 +74,8 @@ export default function SearchProductDialog({
             onClick={handleClose}
         >
             <Command
+                key={productListKey}
                 shouldFilter={false}
-                value={selected}
-                onValueChange={setSelected}
                 className="w-full h-auto max-h-full md:max-h-full md:bg-transparent"
                 onClick={(e) => e.stopPropagation()}
             >

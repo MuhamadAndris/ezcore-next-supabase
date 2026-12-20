@@ -20,6 +20,7 @@ interface TransactionContextProps {
     totalItem: number
     isLoading: boolean
     isOpen: boolean
+    focusSearchRequest: number
     date: Date
     file: File | undefined
     fileNo: string | undefined
@@ -59,7 +60,11 @@ export const TransactionProvider = ({ children }: { children: ReactNode }) => {
 
     const [isLoading, setIsloading] = useState(false)
     const [isOpen, setIsOpen] = useState(false)
-    const open = useCallback(() => setIsOpen(true), [])
+    const [focusSearchRequest, setFocusSearchRequest] = useState(0)
+    const open = useCallback(() => {
+        setIsOpen(true)
+        setFocusSearchRequest((request) => request + 1)
+    }, [])
     const close = useCallback(() => setIsOpen(false), [])
     const toggle = useCallback(() => setIsOpen((prev) => !prev), [])
 
@@ -73,6 +78,7 @@ export const TransactionProvider = ({ children }: { children: ReactNode }) => {
                 totalItem,
                 isLoading,
                 isOpen,
+                focusSearchRequest,
 
                 date,
                 agent,

@@ -110,7 +110,7 @@ const SelectDate = memo(({ value, onValueChange, label }: SelectDateProps) => {
                     </DrawerHeader>
                     <div className="flex-1 min-h-0 overflow-y-auto">
                         <Calendar
-                            className="size-full object-contain bg-popover mx-auto lg:bg-accent-foreground"
+                            className="w-fit mx-auto bg-popover [--cell-size:--spacing(10)] sm:[--cell-size:--spacing(12)]"
                             mode="single"
                             selected={date}
                             onSelect={setDate}
